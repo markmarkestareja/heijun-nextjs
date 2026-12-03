@@ -31,4 +31,5 @@ export interface Product {
 
 export type ProductCategory =
     | "hotel-amenities"
-    | "linens-and-towels";
+    | "linens-and-towels"
+    | "guest-room-supplies";

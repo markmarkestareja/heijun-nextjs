@@ -10,8 +10,7 @@ export const ProductCategoriesData = [
         image: "guest.webp",
         alt: "Hotel guest room supplies",
         title: "Guest Room Supplies in the Philippines",
-        // No product pages yet: open the PDF catalog from the old site.
-        href: "/assets/pdf/guest room supplies.pdf",
+        href: "/product/guest-room-supplies",
         description: "From sleek kettles to stylish trays and hangers, provide every detail your guests need for a comfortable and convenient in-room experience."
     },
     {
