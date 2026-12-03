@@ -52,7 +52,9 @@ export default function ProductCategories() {
               <CardHeader>
                 <CardTitle
                   className="text-xl md:text-2xl font-bold"
-                >{productCategory.title}</CardTitle>
+                >
+                  <h3>{productCategory.title}</h3>
+                </CardTitle>
                 <CardDescription
                   className="text-sm md:text-base lg:text-lg text-dark-muted"
                 >{productCategory.description}</CardDescription>

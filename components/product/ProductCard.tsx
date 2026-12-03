@@ -32,7 +32,12 @@ export default function ProductCard({
           </div>
           <CardHeader className="flex flex-col justify-between h-full p-4">
             <div className="flex flex-col gap-2">
-              <CardTitle>{product.productName}</CardTitle>
+              <CardTitle>
+                {/* ! overrides the global h2 styles in globals.css */}
+                <h2 className="m-0! text-left! text-base! md:text-lg! font-medium! leading-normal!">
+                  {product.productName}
+                </h2>
+              </CardTitle>
               {/* <CardDescription className="hidden lg:block">{product.productDescription}</CardDescription> */}
             </div>
             <Link href={`/product/${productCategory}/${product.productLink}`} className="flex items-center mt-4">
