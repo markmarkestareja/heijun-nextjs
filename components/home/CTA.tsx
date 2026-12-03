@@ -32,7 +32,7 @@ export default function CTA() {
         ">
         <p>Contact Us</p>
         <h2>We Would be Happy to Hear from You</h2>
-        <ButtonPrimary link="/" label="Get in Touch with Us" addClass="mt-9 w-fit" />
+        <ButtonPrimary link="/contact" label="Get in Touch with Us" addClass="mt-9 w-fit" />
       </div>
     </section>
   );

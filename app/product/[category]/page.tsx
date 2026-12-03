@@ -1,19 +1,10 @@
-import ProductCard from "@/components/product/ProductCard";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ProductCategory } from "@/types/product";
+import ProductCard from "@/components/product/ProductCard";
 import Footer from "@/components/Footer";
-
-const categories = {
-  "hotel-amenities": {
-    title: "Hotel Amenities",
-    description: "Explore our range of hotel amenities designed to provide comfort and convenience for guests.",
-  },
-  "linens-and-towels":{
-    title: "Linens and Towels",
-    description:
-      "Discover quality linens and towels designed for comfort, durability, and everyday hospitality use.",
-  },
-} as const;
+import Copyright from "@/components/Copyright";
+import { isProductCategory, productCategoryInfo } from "@/data/Products";
+import { pageMetadata, SITE_NAME } from "@/lib/site";
 
 type Props = {
   params: Promise<{
@@ -21,20 +12,30 @@ type Props = {
   }>;
 };
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { category } = await params;
+
+  if (!isProductCategory(category)) {
+    return {};
+  }
+
+  const { title, description } = productCategoryInfo[category];
+
+  return pageMetadata({
+    title: `${title} | ${SITE_NAME}`,
+    description,
+    path: `/product/${category}`,
+  });
+}
+
 export default async function ProductCategoryPage({ params }: Props) {
   const { category } = await params;
 
-  
-
-  if (!(category in categories)) {
+  if (!isProductCategory(category)) {
     notFound();
   }
 
-  const productCategory = category as ProductCategory;
-  const categoryData = categories[productCategory];
-
-
-
+  const categoryData = productCategoryInfo[category];
 
   return (
     <>
@@ -43,10 +44,11 @@ export default async function ProductCategoryPage({ params }: Props) {
         <p>{categoryData.description}</p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4">
-          <ProductCard productCategory={productCategory} />
+          <ProductCard productCategory={category} />
         </div>
       </section>
       <Footer />
+      <Copyright />
     </>
   );
 }

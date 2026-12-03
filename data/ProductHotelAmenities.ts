@@ -285,9 +285,9 @@ export const ProductHotelAmenities: Product[] = [
         id: 13,
         productName: "Hotel Laundry Bag",
         productDescription: "Laundry bag designed for convenient storage of guest clothing and laundry during hotel stays. A practical in-room amenity suitable for hotels, resorts, and other hospitality accommodations.",
-        productImage: "hotel-laundry-bag-",
+        productImage: "hotel-laundry-bag",
         productImageAlt: "White hotel laundry bag for guest room use",
-        productLink: "hotel-laundry-bag-",
+        productLink: "hotel-laundry-bag",
         productDetails: [
             {
                 label: "Material",

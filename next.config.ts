@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep URLs from the old PHP site (heijunhotelsup.com) working after the switch.
+  async redirects() {
+    return [
+      { source: "/index.php", destination: "/", permanent: true },
+      { source: "/index", destination: "/", permanent: true },
+      { source: "/about.php", destination: "/about", permanent: true },
+      { source: "/contact.php", destination: "/contact", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

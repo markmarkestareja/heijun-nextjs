@@ -12,6 +12,7 @@ import Link from "next/link";
 export default function ProductCategories() {
   return (
     <section
+      id="product"
       className="
         flex
         flex-col
@@ -29,8 +30,15 @@ export default function ProductCategories() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {ProductCategoriesData.map((productCategory, index) => (
-          <Link href={`/product/${productCategory.link}`} key={index}>
+        {ProductCategoriesData.map((productCategory) => (
+          <Link
+            href={encodeURI(productCategory.href)}
+            key={productCategory.href}
+            {...(productCategory.href.endsWith(".pdf") && {
+              target: "_blank",
+              rel: "noopener",
+            })}
+          >
             <Card className="relative mx-auto w-full h-full pt-0">
               <div className="h-auto w-full relative aspect-video overflow-hidden">
                 <Image

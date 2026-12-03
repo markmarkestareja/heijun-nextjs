@@ -198,7 +198,7 @@ export const ProductLinenTowel: Product[] = [
     productName: "Hand & Face Towels",
     productDescription:
       "Soft hand and face towels designed for guest bathrooms, rooms, resorts, spas, inns, and other hospitality settings. Available in multiple sizes and weights to accommodate different guest amenity and operational requirements.",
-    productImage: "hotel-hand-face-towels",
+    productImage: "hotel-hand-towel",
     productImageAlt:
       "White hand and face towels for hotel and hospitality guest bathrooms",
     productLink: "hotel-hand-face-towels",
@@ -243,7 +243,7 @@ export const ProductLinenTowel: Product[] = [
     productName: "Bath & Pool Towels",
     productDescription:
       "Bath and pool towels designed for hotels, resorts, swimming pools, spas, and other hospitality facilities. Bath towels are available in multiple sizes and weights, while pool towels come in a range of striped color combinations and weight options to support different guest and facility requirements.",
-    productImage: "hotel-bath-pool-towels",
+    productImage: "bath-towel",
     productImageAlt:
       "White bath towels and striped pool towels for hotels, resorts, and hospitality facilities",
     productLink: "hotel-bath-pool-towels",

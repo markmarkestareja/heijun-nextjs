@@ -5,9 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ProductHotelAmenities } from "@/data/ProductHotelAmenities";
-import { ProductLinenTowel } from "@/data/ProductLinenTowel";
-import type { Product, ProductCategory } from "@/types/product";
+import { productsByCategory } from "@/data/Products";
+import type { ProductCategory } from "@/types/product";
 
 type ProductCardProps = {
     productCategory: ProductCategory;
@@ -17,13 +16,7 @@ export default function ProductCard({
     productCategory,
 }: ProductCardProps) {
 
-    const products: Record<ProductCategory, Product[]> ={
-        "hotel-amenities": ProductHotelAmenities,
-        "linens-and-towels": ProductLinenTowel,
-    };
-
-
-    const productList = products[productCategory];
+    const productList = productsByCategory[productCategory];
   return (
     <>
       {productList.map((product, index) => (
