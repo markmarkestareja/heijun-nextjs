@@ -35,7 +35,7 @@ export default function ProductCard({
               <CardTitle>
                 {/* ! overrides the global h2 styles in globals.css */}
                 <h2 className="m-0! text-left! text-base! md:text-lg! font-medium! leading-normal!">
-                  {product.productName}
+                  {product.cardName ?? product.productName}
                 </h2>
               </CardTitle>
               {/* <CardDescription className="hidden lg:block">{product.productDescription}</CardDescription> */}

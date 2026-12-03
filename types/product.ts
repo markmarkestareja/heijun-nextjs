@@ -8,6 +8,8 @@
 export interface Product {
     id: number;
     productName: string;
+    /** Shorter name for product cards; the full productName stays on the product page. */
+    cardName?: string;
     productDescription?: string;
     productImage: string;
     productImageAlt: string;

@@ -28,6 +28,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 2,
         productName: "Shampoo & Conditioner, Lotion, and Body wash bottle",
+        cardName: "Toiletry Bottles",
         productDescription: "Convenient hotel toiletry bottles for guest bathrooms, available for body wash, shampoo & conditioner, and body lotion. Ideal for hotels, resorts, and other hospitality properties.",
         productImage: "hotel-toiletry-bottles",
         productImageAlt: "Hotel toiletry bottles for body wash, shampoo, conditioner, and body lotion",
@@ -48,6 +49,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 3,
         productName: "Hotel Amenity Sachet",
+        cardName: "Amenity Sachet",
         productDescription: "Compact 10ml sachet packaging for hotel and hospitality amenities. Made from plastic and available in a refreshing Green Tea scent, ideal for convenient single-use guest toiletries.",
         productImage: "hotel-amenities-sachet",
         productImageAlt: "Hotel Amenity Sachet | Guest Toiletries | Heijun Hotel Supply & General Merchandise",
@@ -72,6 +74,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 4,
         productName: "Hotel Amenity Toothbrush",
+        cardName: "Toothbrush",
         productDescription: "A practical toothbrush designed for hotel guest rooms and hospitality use. Available in a variety of colors, handle designs, and soft to medium bristle options, giving hotels flexibility when selecting toiletries that complement their guest amenity collection.",
         productImage: "hotel-amenity-toothbrush",
         productImageAlt: "Hotel amenity toothbrushes in various colors and bristle options",
@@ -96,6 +99,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 5,
         productName: "Hotel Amenity Toothpaste",
+        cardName: "Toothpaste",
         productDescription: "Compact toothpaste for hotel guest rooms and hospitality amenities. Formulated with calcium and menthol and available in convenient 3g, 6g, and 10g sizes, making it suitable for hotels, resorts, and other guest accommodations.",
         productImage: "hotel-amenity-toothpaste",
         productImageAlt: "Hotel amenity toothpaste available in 3g, 6g and 10g sizes",
@@ -120,6 +124,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 6,
         productName: "Hotel Amenity Vanity Kit",
+        cardName: "Vanity Kit",
         productDescription: "A convenient vanity kit for hotel guest rooms containing essential personal care items. Includes cotton buds, facial pads, and a cotton ball, individually packed for convenient hospitality use.",
         productImage: "hotel-amenity-vanity-kit",
         productImageAlt: "Hotel amenity vanity kit with cotton buds facial pads and cotton ball",
@@ -140,6 +145,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 7,
         productName: "Hotel Key Card Holder",
+        cardName: "Key Card Holder",
         productDescription: "Cardboard key card holder designed for presenting and protecting hotel room key cards. Its compact format provides hotels and resorts with a practical way to organize and present guest key cards.",
         productImage: "hotel-key-card-holder",
         productImageAlt: "Cardboard hotel key card holders in assorted designs",
@@ -164,6 +170,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 8,
         productName: "Hotel Amenity Razor & Shaving Cream",
+        cardName: "Razor & Shaving Cream",
         productDescription: "A convenient shaving amenity set for hotel guest rooms featuring a disposable razor and shaving cream. Available in multiple razor colors and sizes for different hospitality requirements.",
         productImage: "hotel-amenity-razor-shaving-cream",
         productImageAlt: "",
@@ -196,6 +203,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 9,
         productName: "Luxury Hotel Pens",
+        cardName: "Luxury Pens",
         productDescription: "Black hotel pens available with black or gold accents. A practical writing essential suitable for hotel guest rooms, reception areas, desks, and other hospitality applications.",
         productImage: "luxury-hotel-pen",
         productImageAlt: "Black hotel guest room pens with black and gold accents",
@@ -220,6 +228,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 10,
         productName: "Hotel Guest Room Pencils",
+        cardName: "Guest Room Pencils",
         productDescription: "Black pencils designed for hotel and hospitality use, available with or without an eraser. Suitable for guest rooms, writing desks, reception areas, and other guest facilities.",
         productImage: "hotel-guest-room-pencils",
         productImageAlt: "Black hotel guest room pencils with and without erasers",
@@ -240,6 +249,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 11,
         productName: "Hotel Amenity Comb",
+        cardName: "Comb",
         productDescription: "Practical guest comb available in assorted colors and styles for hotel and resort amenity kits. Multiple design options provide flexibility for different guest room amenity collections.",
         productImage: "hotel-amenity-comb",
         productImageAlt: "Hotel amenity combs in assorted colors and styles",
@@ -264,6 +274,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 12,
         productName: "Hotel Amenity Bath Cap",
+        cardName: "Bath Cap",
         productDescription: "A lightweight bath cap designed for hotel bathrooms and guest amenity collections. Individually packed for convenient placement in hotels, resorts, and other guest accommodations.",
         productImage: "hotel-amenity-bath-cap",
         productImageAlt: "White hotel amenity bath cap for guest bathrooms",
@@ -284,6 +295,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 13,
         productName: "Hotel Laundry Bag",
+        cardName: "Laundry Bag",
         productDescription: "Laundry bag designed for convenient storage of guest clothing and laundry during hotel stays. A practical in-room amenity suitable for hotels, resorts, and other hospitality accommodations.",
         productImage: "hotel-laundry-bag",
         productImageAlt: "White hotel laundry bag for guest room use",
@@ -304,6 +316,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 14,
         productName: "Hotel Amenity Sewing Kit",
+        cardName: "Sewing Kit",
         productDescription: "Compact sewing kit designed for quick clothing repairs during a hotel stay. Includes 6 assorted thread colors, needles, a safety pin, buttons, and basic sewing accessories in convenient packaging.",
         productImage: "hotel-amenity-sewing-kit",
         productImageAlt: "Hotel amenity sewing kit with assorted threads needles and buttons",
@@ -328,6 +341,7 @@ export const ProductHotelAmenities: Product[] = [
     {
         id: 15,
         productName: "Hotel Amenity Packaging",
+        cardName: "Amenity Packaging",
         productDescription: "A selection of packaging options designed for hotel toiletries and guest amenities. Available in various materials, formats, colors, and designs to complement different hotel and hospitality amenity collections.",
         productImage: "hotel-amenity-packaging",
         productImageAlt: "Assorted hotel amenity packaging for toiletries and guest supplies",

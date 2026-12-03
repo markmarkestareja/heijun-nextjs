@@ -46,6 +46,7 @@ export const ProductLinenTowel: Product[] = [
   {
     id: 17,
     productName: "Hotel Duvet Filler",
+    cardName: "Duvet Filler",
     productDescription:
       "Soft duvet filler designed for comfortable guest bedding in hotels, resorts, inns, and other hospitality accommodations. Made with 100% cotton plain white fabric and 150 GSM super-soft hypoallergenic anti-bacterial fiber fill. Available in multiple bed sizes to suit different hospitality bedding requirements.",
     productImage: "hotel-duvet-filler",
