@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/site';
 import Hero from '@/components/contact/hero';
-import Footer from '@/components/Footer';
-import Copyright from '@/components/Copyright';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact Us | Heijun Hotel Supplies & General Merchandise',
@@ -15,8 +13,6 @@ export default function page() {
   return (
     <>
       <Hero />
-      <Footer />
-      <Copyright />
     </>
   )
 }

@@ -4,6 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/navbar";
+import Footer from "@/components/Footer";
+import Copyright from "@/components/Copyright";
 import {
   GA_MEASUREMENT_ID,
   SITE_DESCRIPTION,
@@ -58,6 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Navbar />
         <main>{children}</main>
+        <Footer />
+        <Copyright />
       </body>
       {/* Only count real visitors, not local development. */}
       {process.env.NODE_ENV === "production" && (

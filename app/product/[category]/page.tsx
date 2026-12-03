@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product/ProductCard";
-import Footer from "@/components/Footer";
-import Copyright from "@/components/Copyright";
 import { isProductCategory, productCategoryInfo } from "@/data/Products";
 import { pageMetadata, SITE_NAME } from "@/lib/site";
 
@@ -47,8 +45,6 @@ export default async function ProductCategoryPage({ params }: Props) {
           <ProductCard productCategory={category} />
         </div>
       </section>
-      <Footer />
-      <Copyright />
     </>
   );
 }

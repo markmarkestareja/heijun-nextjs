@@ -5,8 +5,6 @@ import Mission from '@/components/about/mission';
 import Vision from '@/components/about/Vision';
 import BrandLogos from '@/components/BrandLogos';
 import CTA from '@/components/home/CTA';
-import Footer from '@/components/Footer';
-import Copyright from '@/components/Copyright';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Us | Heijun Hotel Supplies & General Merchandise',
@@ -23,8 +21,6 @@ function page() {
       <Vision />
       <BrandLogos />
       <CTA />
-      <Footer />
-      <Copyright />
     </>
   )
 }
