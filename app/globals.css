@@ -51,6 +51,11 @@
   --yellow1: #EDE9E4;
   --yellow2: #E5E0D8;
   --yellow3: #C9BDA9;
+  /* Bronze from the logo gradient, darkened to pass contrast on white (5.4:1) */
+  --bronze: #8A6417;
+  /* Product catalog: ivory page, warm stone photo area (from the card mockup) */
+  --ivory: #F6F0EA;
+  --stone: #EAE3DA;
 
 }
 
@@ -108,6 +113,9 @@
   --color-yellow1: var(--yellow1);
   --color-yellow2: var(--yellow2);
   --color-yellow3: var(--yellow3);
+  --color-bronze: var(--bronze);
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -162,6 +170,14 @@ section {
   width: 100%;
 }
 
+/* Type sizes copied from the original heijunhotelsup.com site:
+   paragraphs 14px, 20px from 744px; h1 32px, 48px from 768px, 64px from 1300px. */
+@media (min-width: 744px) {
+  p {
+    font-size: 20px;
+  }
+}
+
 @media (min-width: 768px) {
   h1 {
     font-size: 48px;
@@ -170,15 +186,12 @@ section {
     font-size: 48px;
     color: var(--dark);
   }
-  p {
-    font-size: 16px;
-  }
   section {
     padding: 54px 120px;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1300px) {
   h1 {
     font-size: 64px;
   }

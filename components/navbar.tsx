@@ -24,24 +24,24 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-10 md:flex">
           <Link
             href="/"
-            className="text-sm font-medium text-[#704D00] transition hover:text-[#A87500]"
+            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
           >
             Home
           </Link>
 
           <Link
             href="/about"
-            className="text-sm font-medium text-[#704D00] transition hover:text-[#A87500]"
+            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
           >
             About
           </Link>
 
           <Link
             href="/contact"
-            className="text-sm font-medium text-[#704D00] transition hover:text-[#A87500]"
+            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
           >
             Contact
           </Link>

@@ -20,8 +20,9 @@ export default function ProductCard({
   return (
     <>
       {productList.map((product, index) => (
-        <Card className="rounded-none p-0 gap-0 bg-yellow1 border-0! ring-0! shadow-none!" key={index}>
-          <div className="w-fill p-4 pb-0">
+        <Card className="overflow-hidden rounded-md p-0 gap-0 bg-white border! border-yellow2! ring-0! shadow-none!" key={index}>
+          {/* Two tones: photo on warm stone, name and link on white */}
+          <div className="w-full p-4 bg-stone">
             <Image
               src={`/images/product/${productCategory}/${product.productImage}.webp`}
               alt={product.productImageAlt}
@@ -30,7 +31,7 @@ export default function ProductCard({
               loading={index < 5 ? "eager" : "lazy"}
             />
           </div>
-          <CardHeader className="flex flex-col justify-between h-full p-4">
+          <CardHeader className="flex flex-col justify-between h-full p-4 bg-white">
             <div className="flex flex-col gap-2">
               <CardTitle>
                 {/* ! overrides the global h2 styles in globals.css */}
@@ -40,9 +41,10 @@ export default function ProductCard({
               </CardTitle>
               {/* <CardDescription className="hidden lg:block">{product.productDescription}</CardDescription> */}
             </div>
-            <Link href={`/product/${productCategory}/${product.productLink}`} className="flex items-center mt-4">
-              VIEW THIS PRODUCT
+            <Link href={`/product/${productCategory}/${product.productLink}`} className="mt-4 inline-flex items-center gap-1 self-start text-sm md:text-base font-medium text-bronze underline-offset-4 hover:underline focus-visible:underline">
+              View product
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="1em"
                 height="1em"

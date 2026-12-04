@@ -20,14 +20,14 @@ export default function BrandLogos() {
         {Brands.map((brand) => (
           <div
             key={brand.name}
-            className="w-32 h-20 mx-4 flex items-center justify-center shrink-0"
+            className="w-40 h-24 md:w-56 md:h-32 mx-4 md:mx-6 flex items-center justify-center shrink-0"
           >
             <Image
               src={`/images/brands/${brand.logo}`}
               alt={`${brand.name} logo`}
-              width={80}
-              height={80}
-              className="h-12 w-auto"
+              width={200}
+              height={200}
+              className="h-16 md:h-24 w-auto max-w-full object-contain"
               loading="lazy"
             />
           </div>

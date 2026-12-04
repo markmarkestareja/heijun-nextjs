@@ -15,6 +15,7 @@ export function ButtonPrimary({ link, label, addClass }: ButtonProps) {
               rounded-[5px]
               px-6.5
               py-3
+              min-[744px]:text-[20px]
               text-light
               text-center
               bg-linear-to-r
@@ -44,6 +45,7 @@ export function ButtonSecondary({ link, label }: ButtonProps) {
               rounded-[5px]
               px-6.5
               py-3
+              min-[744px]:text-[20px]
               text-primary
               bg-light
               transition-all

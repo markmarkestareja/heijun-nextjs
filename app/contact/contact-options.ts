@@ -6,6 +6,8 @@ export const CONTACT_CATEGORIES = [
   { label: "Housekeeping Products" },
   { label: "Pillow and Linens" },
   { label: "Lobby Products" },
+  { label: "Restaurant Supplies" },
+  { label: "Leather Products" },
   { label: "Other Products" },
 ] as const;
 

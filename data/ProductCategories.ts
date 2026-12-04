@@ -17,8 +17,7 @@ export const ProductCategoriesData = [
         image: "housekeeping.webp",
         alt: "Housekeeping items in the Philippines",
         title: "Housekeeping Products",
-        // No product pages yet: open the PDF catalog from the old site.
-        href: "/assets/pdf/housekeeping.pdf",
+        href: "/product/housekeeping",
         description: "Equip your team with durable, professional-grade cleaning supplies and tools to maintain spotless rooms and uphold the highest hygiene standards."
     },
     {
@@ -31,9 +30,22 @@ export const ProductCategoriesData = [
     {
         image: "lobby.webp",
         alt: "Lobby Items",
-        title: "Other Products",
-        // No product pages yet: open the PDF catalog from the old site.
-        href: "/assets/pdf/Lobby Products.pdf",
+        title: "Lobby Products",
+        href: "/product/lobby-products",
         description: "Create a welcoming first impression with elegant lobby accessories—from décor pieces to practical fixtures that enhance the look and functionality of your reception area."
+    },
+    {
+        image: "restaurant.webp",
+        alt: "Restaurant supplies in the Philippines",
+        title: "Restaurant Supplies",
+        href: "/product/restaurant-supplies",
+        description: "Serve every table in style with glassware, porcelain, flatware, linens, banquet furniture, and service carts built for busy hotel restaurants and events."
+    },
+    {
+        image: "leather.webp",
+        alt: "Hotel leather products in the Philippines",
+        title: "Leather Products",
+        href: "/product/leather-products",
+        description: "Elevate guest rooms and service points with coordinated leather compendiums, tissue holders, bill holders, and desk accessories."
     },
 ]

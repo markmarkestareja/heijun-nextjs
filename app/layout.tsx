@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
 import Copyright from "@/components/Copyright";
+import SmoothScroll from "@/components/SmoothScroll";
 import {
   GA_MEASUREMENT_ID,
   SITE_DESCRIPTION,
@@ -14,7 +16,13 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// Minion Pro, the same font as the original heijunhotelsup.com site.
+const minion = localFont({
+  src: "./fonts/MinionProRegular.ttf",
+  variable: "--font-sans",
+  display: "swap",
+  fallback: ["Helvetica", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,9 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", "font-sans", inter.variable)}
+      className={cn("h-full", "antialiased", "font-sans", minion.variable)}
     >
       <body className="min-h-full flex flex-col">
+        <SmoothScroll />
         <Navbar />
         <main>{children}</main>
         <Footer />

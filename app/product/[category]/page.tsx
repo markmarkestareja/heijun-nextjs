@@ -37,7 +37,7 @@ export default async function ProductCategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="pt-25! lg:pt-30! border flex flex-col gap-9 bg-yellow2 text-dark">
+      <section className="pt-25! lg:pt-30! border flex flex-col gap-9 bg-ivory text-dark">
         <h1>{categoryData.title}</h1>
         <p>{categoryData.description}</p>
 
