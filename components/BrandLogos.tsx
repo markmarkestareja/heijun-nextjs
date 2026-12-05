@@ -33,6 +33,12 @@ export default function BrandLogos() {
           </div>
         ))}
       </Marquee>
+
+      {/* The same names as text, since search engines and AI answers can't read logos. */}
+      <p className="max-w-250 text-center">
+        Hotels and resorts we supply include{" "}
+        {Brands.map((brand) => brand.name).join(", ")}.
+      </p>
     </section>
   );
 }
