@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import Reveal from "@/components/motion/Reveal";
 import { ButtonPrimary } from "@/components/ui/button";
 import { FAQS } from "@/data/Faq";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -26,8 +27,8 @@ export default function FaqPage() {
         ]}
       />
       <section className="pt-25! lg:pt-30! flex flex-col gap-6 bg-(image:--gradient)">
-        <h1>Frequently Asked Questions</h1>
-        <p className="max-w-250">
+        <h1 className="hero-in-soft">Frequently Asked Questions</h1>
+        <p className="max-w-250 hero-in" style={{ "--d": "150ms" } as React.CSSProperties}>
           Answers to the questions hotel, resort and restaurant buyers ask us
           most. Don&apos;t see yours? <Link href="/contact" className="underline">Contact us</Link>{" "}
           and our team will help.
@@ -36,16 +37,16 @@ export default function FaqPage() {
 
       <section className="flex flex-col gap-8 bg-ivory text-dark">
         {FAQS.map((faq) => (
-          <div key={faq.question} className="flex flex-col gap-2 max-w-250">
+          <Reveal key={faq.question} className="flex flex-col gap-2 max-w-250">
             <h2 className="text-left! text-2xl! md:text-3xl! leading-tight!">
               {faq.question}
             </h2>
             <p>{faq.answer}</p>
-          </div>
+          </Reveal>
         ))}
       </section>
 
-      <section className="flex flex-col gap-4 items-start">
+      <Reveal as="section" className="flex flex-col gap-4 items-start">
         <h2 className="text-left!">Ready to Order?</h2>
         <p className="max-w-250">
           Send us your list of products and quantities, or visit our{" "}
@@ -54,7 +55,7 @@ export default function FaqPage() {
           branch.
         </p>
         <ButtonPrimary link="/contact" label="Request a quote" />
-      </section>
+      </Reveal>
     </>
   );
 }

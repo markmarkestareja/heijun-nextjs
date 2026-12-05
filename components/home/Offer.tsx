@@ -1,5 +1,7 @@
 import Image from "next/image";
 import React from "react";
+import Reveal from "../motion/Reveal";
+import Parallax from "../motion/Parallax";
 
 export default function Offer() {
   return (
@@ -10,7 +12,7 @@ export default function Offer() {
             gap-9
         "
     >
-      <div 
+      <Reveal
         className="
             flex 
             flex-col 
@@ -25,8 +27,9 @@ export default function Offer() {
           equipment. Our curated selection ensures consistent quality and value
           for every business needs.
         </p>
-      </div>
-      <div 
+      </Reveal>
+      <Reveal
+        variant="wipe"
         className="
             w-full
             h-[30vh] md:h-[50vh] lg:h-[70vh]
@@ -34,13 +37,16 @@ export default function Offer() {
             relative
             rounded-xl
             ">
-        <Image
-          src="/images/home/pump-bottle-dispenser.webp"
-          alt="Hotel bathroom pump bottle dispenser"
-          fill
-          className="object-cover"
-        />
-      </div>
+        <Parallax>
+          <Image
+            src="/images/home/pump-bottle-dispenser.webp"
+            alt="Hotel bathroom pump bottle dispenser"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </Parallax>
+      </Reveal>
     </section>
   );
 }

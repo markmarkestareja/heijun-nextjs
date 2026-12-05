@@ -6,15 +6,18 @@ export default function ContactHero() {
     <section className="bg-(image:--gradient)">
       <div className="flex flex-col gap-6 pt-20">
         <div className="flex flex-col gap-4">
-          <h1>What Can We Help You With?</h1>
-          <p>
+          <h1 className="hero-in-soft">What Can We Help You With?</h1>
+          <p className="hero-in" style={{ "--d": "150ms" } as React.CSSProperties}>
             If you have any inquiries about Heijun Hotel Supplies & General
             Merchandise, please feel free to fill out the form or call or email
             us at the information provided below.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-2 items-stretch">
+        <div
+          className="flex flex-col lg:flex-row gap-2 items-stretch hero-in"
+          style={{ "--d": "300ms" } as React.CSSProperties}
+        >
           <ContactForm />
 
           <div className="flex flex-1">

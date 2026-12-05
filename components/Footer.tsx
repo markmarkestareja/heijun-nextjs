@@ -25,22 +25,22 @@ export default function Footer() {
           <h4>Discover</h4>
           <ul className="flex flex-col gap-2">
             <li>
-              <Link href="/">Home</Link>
+              <Link href="/" className="link-draw">Home</Link>
             </li>
             <li>
-              <Link href="/about">About Us</Link>
+              <Link href="/about" className="link-draw">About Us</Link>
             </li>
             <li>
-              <Link href="/contact">Contact US</Link>
+              <Link href="/contact" className="link-draw">Contact US</Link>
             </li>
             <li>
-              <Link href="/faq">FAQ</Link>
+              <Link href="/faq" className="link-draw">FAQ</Link>
             </li>
             <li>
-              <Link href="/locations/angeles-city">Angeles City Branch</Link>
+              <Link href="/locations/angeles-city" className="link-draw">Angeles City Branch</Link>
             </li>
             <li>
-              <Link href="/locations/boracay">Boracay Branch</Link>
+              <Link href="/locations/boracay" className="link-draw">Boracay Branch</Link>
             </li>
           </ul>
         </div>

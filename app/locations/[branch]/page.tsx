@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
+import Reveal from "@/components/motion/Reveal";
 import { ButtonPrimary } from "@/components/ui/button";
 import { productCategoryInfo } from "@/data/Products";
 import { BRANCHES, CONFIRM, getBranch } from "@/lib/business";
@@ -52,21 +53,30 @@ export default async function LocationPage({ params }: Props) {
         <p className="text-sm! md:text-base!">
           <Link href="/">Home</Link> / {branch.name} Branch
         </p>
-        <h1>Hotel Supplies in {branch.name}</h1>
-        {branch.intro.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)} className="max-w-250">
+        <h1 className="hero-in-soft">Hotel Supplies in {branch.name}</h1>
+        {branch.intro.map((paragraph, i) => (
+          <p
+            key={paragraph.slice(0, 32)}
+            className="max-w-250 hero-in"
+            style={{ "--d": `${150 + i * 120}ms` } as React.CSSProperties}
+          >
             {paragraph}
           </p>
         ))}
-        <ButtonPrimary
-          link="/contact"
-          label={`Request a quote from our ${branch.name} branch`}
-          addClass="w-fit"
-        />
+        <div
+          className="hero-in"
+          style={{ "--d": `${150 + branch.intro.length * 120}ms` } as React.CSSProperties}
+        >
+          <ButtonPrimary
+            link="/contact"
+            label={`Request a quote from our ${branch.name} branch`}
+            addClass="w-fit"
+          />
+        </div>
       </section>
 
       <section className="flex flex-col lg:flex-row gap-9 bg-ivory text-dark">
-        <div className="flex flex-col gap-4 flex-1">
+        <Reveal className="flex flex-col gap-4 flex-1">
           <h2 className="text-left!">Visit or Contact Us</h2>
           <address className="not-italic">
             <ul className="flex flex-col gap-2">
@@ -105,8 +115,8 @@ export default async function LocationPage({ params }: Props) {
           >
             Get directions on Google Maps
           </a>
-        </div>
-        <div className="flex-1 min-h-80">
+        </Reveal>
+        <Reveal variant="fade" delay={150} className="flex-1 min-h-80">
           <iframe
             title={`Map of Heijun's ${branch.name} branch`}
             src={branch.mapEmbedUrl}
@@ -115,11 +125,11 @@ export default async function LocationPage({ params }: Props) {
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
-        </div>
+        </Reveal>
       </section>
 
       <section className="flex flex-col lg:flex-row gap-9">
-        <div className="flex flex-col gap-4 flex-1">
+        <Reveal className="flex flex-col gap-4 flex-1">
           <h2 className="text-left!">Areas We Serve</h2>
           <p>{branch.nearbyNote}</p>
           <ul className="list-disc pl-6 flex flex-col gap-1">
@@ -128,18 +138,18 @@ export default async function LocationPage({ params }: Props) {
             ))}
           </ul>
           <p className="text-sm!">Delivery coverage and fees: {CONFIRM}</p>
-        </div>
-        <div className="flex flex-col gap-4 flex-1">
+        </Reveal>
+        <Reveal delay={150} className="flex flex-col gap-4 flex-1">
           <h2 className="text-left!">Who We Supply</h2>
           <ul className="list-disc pl-6 flex flex-col gap-1">
             {branch.whoWeServe.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="flex flex-col gap-4 bg-ivory text-dark">
+      <Reveal as="section" className="flex flex-col gap-4 bg-ivory text-dark">
         <h2 className="text-left!">Products Available from {branch.name}</h2>
         <p>
           Browse our catalog below, then send us your list. Stock carried at
@@ -154,9 +164,9 @@ export default async function LocationPage({ params }: Props) {
             </li>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
-      <section className="flex flex-col gap-4 items-start">
+      <Reveal as="section" className="flex flex-col gap-4 items-start">
         <h2 className="text-left!">Get a Quote</h2>
         <p className="max-w-250">
           Tell us your property, the products and quantities you need, and when
@@ -177,7 +187,7 @@ export default async function LocationPage({ params }: Props) {
             .
           </p>
         ))}
-      </section>
+      </Reveal>
     </>
   );
 }

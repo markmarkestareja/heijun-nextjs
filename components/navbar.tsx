@@ -27,21 +27,21 @@ export default function Navbar() {
         <div className="hidden items-center gap-10 md:flex">
           <Link
             href="/"
-            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
+            className="link-draw text-[20px] font-normal text-[#704D00] hover:text-[#A87500]"
           >
             Home
           </Link>
 
           <Link
             href="/about"
-            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
+            className="link-draw text-[20px] font-normal text-[#704D00] hover:text-[#A87500]"
           >
             About
           </Link>
 
           <Link
             href="/contact"
-            className="text-[20px] font-normal text-[#704D00] transition hover:text-[#A87500]"
+            className="link-draw text-[20px] font-normal text-[#704D00] hover:text-[#A87500]"
           >
             Contact
           </Link>

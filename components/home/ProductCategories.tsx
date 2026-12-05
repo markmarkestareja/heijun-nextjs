@@ -8,6 +8,7 @@ import {
 
 import { ProductCategoriesData } from "@/data/ProductCategories";
 import Link from "next/link";
+import Reveal from "@/components/motion/Reveal";
 
 export default function ProductCategories() {
   return (
@@ -18,7 +19,7 @@ export default function ProductCategories() {
         flex-col
         gap-9"
     >
-      <div className="flex flex-col gap-2">
+      <Reveal className="flex flex-col gap-2">
         <h2>Our Products</h2>
         <p>
           Discover a complete range of premium hotel supplies designed to
@@ -27,26 +28,27 @@ export default function ProductCategories() {
           our carefully curated selection ensures comfort, style, and lasting
           quality for your property.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {ProductCategoriesData.map((productCategory) => (
+        {ProductCategoriesData.map((productCategory, index) => (
+          <Reveal key={productCategory.href} delay={(index % 3) * 120}>
           <Link
             href={encodeURI(productCategory.href)}
-            key={productCategory.href}
+            className="block h-full"
             {...(productCategory.href.endsWith(".pdf") && {
               target: "_blank",
               rel: "noopener",
             })}
           >
-            <Card className="relative mx-auto w-full h-full pt-0">
+            <Card className="relative mx-auto w-full h-full pt-0 transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-xl">
               <div className="h-auto w-full relative aspect-video overflow-hidden">
                 <Image
                   src={`/images/home/categories-image/${productCategory.image}`}
                   alt={productCategory.alt}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-all dark:brightness-40"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover/card:scale-105 dark:brightness-40"
                 />
               </div>
               <CardHeader>
@@ -61,6 +63,7 @@ export default function ProductCategories() {
               </CardHeader>
             </Card>
           </Link>
+          </Reveal>
         ))}
       </div>
     </section>

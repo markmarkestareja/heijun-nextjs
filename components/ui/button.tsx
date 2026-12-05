@@ -27,6 +27,8 @@ export function ButtonPrimary({ link, label, addClass }: ButtonProps) {
               transition-all
               duration-500
               hover:bg-right
+              hover:-translate-y-0.5
+              hover:shadow-[0_12px_24px_-12px_rgba(181,2,2,0.7)]
               active:bg-[hsla(0,100%,47%,0.6)]
               ${addClass}
             `}
@@ -52,6 +54,8 @@ export function ButtonSecondary({ link, label }: ButtonProps) {
               duration-300
               ease-in-out
               hover:bg-light-hover
+              hover:-translate-y-0.5
+              hover:shadow-[0_12px_24px_-14px_rgba(39,28,5,0.45)]
               active:bg-light-active
             "
     >

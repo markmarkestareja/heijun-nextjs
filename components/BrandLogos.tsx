@@ -1,6 +1,7 @@
 import Marquee from "react-fast-marquee";
 import { Brands } from "../data/Brands";
 import Image from "next/image";
+import Reveal from "./motion/Reveal";
 
 export default function BrandLogos() {
   return (
@@ -12,15 +13,18 @@ export default function BrandLogos() {
         gap-9
         bg-[linear-gradient(to_top_left,#af821d,#dbc774,#eff0b9)]
         ">
-      <h2>Brands Who Trust Us</h2>
+      <Reveal as="div">
+        <h2>Brands Who Trust Us</h2>
+      </Reveal>
 
+      <Reveal variant="fade" delay={150} className="w-full max-w-250">
       <Marquee
         className="max-w-250"
         >
         {Brands.map((brand) => (
           <div
             key={brand.name}
-            className="w-40 h-24 md:w-56 md:h-32 mx-4 md:mx-6 flex items-center justify-center shrink-0"
+            className="h-24 md:h-32 mx-3 md:mx-5 flex items-center justify-center shrink-0"
           >
             <Image
               src={`/images/brands/${brand.logo}`}
@@ -33,12 +37,13 @@ export default function BrandLogos() {
           </div>
         ))}
       </Marquee>
+      </Reveal>
 
       {/* The same names as text, since search engines and AI answers can't read logos. */}
-      <p className="max-w-250 text-center">
+      <Reveal as="p" delay={250} className="max-w-250 text-center">
         Hotels and resorts we supply include{" "}
         {Brands.map((brand) => brand.name).join(", ")}.
-      </p>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import React from "react";
 import { ButtonPrimary } from "../ui/button";
+import Reveal from "../motion/Reveal";
+import { AboutFactsText } from "../AboutFacts";
 
 export default function About() {
   return (
@@ -13,11 +15,11 @@ export default function About() {
         items-center
         gap-9
         lg:pr-0!
-        h-lvh
+        lg:h-lvh
         bg-(image:--gradient)
       "
     >
-      <div className="relative lg:flex-1 text-center flex flex-col gap-2 items-center">
+      <Reveal className="relative lg:flex-1 text-center flex flex-col gap-2 items-center">
         <h2>About Us</h2>
         <p>
           HEIJUN is a wholesaling company that provides high quality and
@@ -27,22 +29,27 @@ export default function About() {
           products, restaurant equipment for guests, housekeeping supplies and
           lobby products.
         </p>
+        <AboutFactsText className="mt-4" />
         <ButtonPrimary
           link="/about"
           label="Learn More About Our Company"
           addClass="Block w-max mt-9"
         />
-      </div>
+      </Reveal>
 
-      <div className="relative h-full w-full lg:flex-1 rounded-xl lg:rounded-l-xl lg:rounded-r-none overflow-hidden pt-10 pb-10">
+      <Reveal
+        variant="wipe"
+        className="relative h-[50vh] lg:h-full w-full lg:flex-1 rounded-xl lg:rounded-l-xl lg:rounded-r-none overflow-hidden pt-10 pb-10"
+      >
         <Image
           src="/images/home/heijun-team.webp"
           alt="Heijun Team at the office"
           fill
           className="object-cover"
+          sizes="(min-width: 1024px) 50vw, 100vw"
           loading="lazy"
         />
-      </div>
+      </Reveal>
     </section>
   );
 }

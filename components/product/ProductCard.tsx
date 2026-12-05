@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/card";
 import { productsByCategory } from "@/data/Products";
 import type { ProductCategory } from "@/types/product";
+import Reveal from "@/components/motion/Reveal";
 
 type ProductCardProps = {
     productCategory: ProductCategory;
@@ -19,16 +20,18 @@ export default function ProductCard({
     const productList = productsByCategory[productCategory];
   return (
     <>
-      {productList.map((product, index) => (
-        <Card className="overflow-hidden rounded-md p-0 gap-0 bg-white border! border-yellow2! ring-0! shadow-none!" key={index}>
+      {productList.map((product, index) => {
+        const card = (
+        <Card className="h-full overflow-hidden rounded-md p-0 gap-0 bg-white border! border-yellow2! ring-0! shadow-none! transition-[translate] duration-500 ease-out hover:-translate-y-1">
           {/* Two tones: photo on warm stone, name and link on white */}
-          <div className="w-full p-4 bg-stone">
+          <div className="w-full shrink-0 p-4 bg-stone overflow-hidden">
             <Image
               src={`/images/product/${productCategory}/${product.productImage}.webp`}
               alt={product.productImageAlt}
               width={500}
               height={500}
               loading={index < 5 ? "eager" : "lazy"}
+              className="transition-transform duration-1000 ease-out group-hover/card:scale-105"
             />
           </div>
           <CardHeader className="flex flex-col justify-between h-full p-4 bg-white">
@@ -41,9 +44,10 @@ export default function ProductCard({
               </CardTitle>
               {/* <CardDescription className="hidden lg:block">{product.productDescription}</CardDescription> */}
             </div>
-            <Link href={`/product/${productCategory}/${product.productLink}`} className="mt-4 inline-flex items-center gap-1 self-start text-sm md:text-base font-medium text-bronze underline-offset-4 hover:underline focus-visible:underline">
-              View product
+            <Link href={`/product/${productCategory}/${product.productLink}`} className="group/link mt-4 inline-flex items-center gap-1 self-start text-sm md:text-base font-medium text-bronze">
+              <span className="link-draw">View product</span>
               <svg
+                className="transition-transform duration-500 ease-out group-hover/link:translate-x-1"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="1em"
@@ -61,7 +65,17 @@ export default function ProductCard({
             </Link>
           </CardHeader>
         </Card>
-      ))}
+        );
+        // The first rows are on screen at load (and hold the LCP image), so they
+        // show straight away; later cards fade up as they scroll into view.
+        return index < 10 ? (
+          <div key={index} className="h-full">{card}</div>
+        ) : (
+          <Reveal key={index} delay={(index % 5) * 80} className="h-full">
+            {card}
+          </Reveal>
+        );
+      })}
     </>
   );
 }

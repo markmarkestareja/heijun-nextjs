@@ -3,7 +3,7 @@
 import Image from "next/image";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { GalleryImages } from "@/data/GalleryImages";
 
 import "swiper/css";
@@ -14,8 +14,22 @@ export default function SwiperCarousel() {
   return (
     <div className="mx-auto w-full max-w-[750px]">
       <Swiper
-        modules={[Navigation, Pagination]}
+        modules={[Autoplay, Navigation, Pagination]}
         slidesPerView={1}
+        // Moves on every 4 seconds and pauses while the pointer is over it.
+        // Using the arrows or dots doesn't stop it.
+        autoplay={{
+          delay: 4000,
+          pauseOnMouseEnter: true,
+          disableOnInteraction: false,
+        }}
+        speed={900}
+        onSwiper={(swiper) => {
+          // No automatic sliding for people who asked their device to reduce motion.
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            swiper.autoplay.stop();
+          }
+        }}
         navigation
         pagination={{ clickable: true }}
         loop

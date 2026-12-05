@@ -4,7 +4,6 @@ import BrandLogos from "@/components/BrandLogos";
 import Offer from "@/components/home/Offer";
 import ProductCategories from "@/components/home/ProductCategories";
 import About from "@/components/home/About";
-import AboutFacts from "@/components/AboutFacts";
 import Gallery from "@/components/home/Gallery";
 import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/JsonLd";
@@ -27,7 +26,6 @@ export default function Home() {
       <Offer />
       <ProductCategories />
       <About />
-      <AboutFacts />
       <Gallery />
       <CTA />
     </>

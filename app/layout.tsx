@@ -66,8 +66,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={cn("h-full", "antialiased", "font-sans", minion.variable)}
+      // The script below adds the "js" class before hydration.
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        {/* Turns on the scroll reveals (see "Reveal" in globals.css) only when
+            JavaScript runs, so without it every section stays visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <JsonLd data={organizationSchema()} />
         <SmoothScroll />
         <Navbar />
