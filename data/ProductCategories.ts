@@ -9,7 +9,7 @@ export const ProductCategoriesData = [
     {
         image: "guest.webp",
         alt: "Hotel guest room supplies",
-        title: "Guest Room Supplies in the Philippines",
+        title: "Guest Room Supplies",
         href: "/product/guest-room-supplies",
         description: "From sleek kettles to stylish trays and hangers, provide every detail your guests need for a comfortable and convenient in-room experience."
     },
@@ -23,7 +23,7 @@ export const ProductCategoriesData = [
     {
         image: "linen.webp",
         alt: "Linens and towels in the Philippines",
-        title: "Pillow and Linens",
+        title: "Linens and Towels",
         href: "/product/linens-and-towels",
         description: "Offer luxurious comfort with plush pillows, crisp bed linens, and soft bedding that ensure a restful and memorable night’s sleep for every guest."
     },
