@@ -4,7 +4,6 @@ import Hero from '@/components/about/Hero';
 import Mission from '@/components/about/mission';
 import Vision from '@/components/about/Vision';
 import BrandLogos from '@/components/BrandLogos';
-import AboutFacts from '@/components/AboutFacts';
 import CTA from '@/components/home/CTA';
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +19,6 @@ function page() {
       <Hero />
       <Mission />
       <Vision />
-      <AboutFacts />
       <BrandLogos />
       <CTA />
     </>

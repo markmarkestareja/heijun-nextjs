@@ -18,8 +18,16 @@ export default function BrandLogos() {
       </Reveal>
 
       <Reveal variant="fade" delay={150} className="w-full max-w-250">
+      {/* Soft fade at the left and right edges. A mask works over the gold
+          gradient, where the marquee's own solid-colour fade would not. */}
       <Marquee
         className="max-w-250"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+        }}
         >
         {Brands.map((brand) => (
           <div

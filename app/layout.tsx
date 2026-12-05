@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
+import { Lato } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/navbar";
+import { productCategoryInfo } from "@/data/Products";
 import Footer from "@/components/Footer";
 import Copyright from "@/components/Copyright";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -24,6 +26,16 @@ const minion = localFont({
   variable: "--font-sans",
   display: "swap",
   fallback: ["Helvetica", "sans-serif"],
+});
+
+// Lato for body text: paragraphs, links, lists, buttons and forms.
+// Minion Pro stays on headings (see "Fonts" in globals.css).
+// Lato isn't a variable font, so each weight is loaded on its own.
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-lato",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -65,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", "font-sans", minion.variable)}
+      className={cn("h-full", "antialiased", "font-sans", minion.variable, lato.variable)}
       // The script below adds the "js" class before hydration.
       suppressHydrationWarning
     >
@@ -79,7 +91,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <JsonLd data={organizationSchema()} />
         <SmoothScroll />
-        <Navbar />
+        <Navbar
+          categories={Object.entries(productCategoryInfo).map(([slug, info]) => ({
+            title: info.title,
+            href: `/product/${slug}`,
+          }))}
+        />
         <main>{children}</main>
         <Footer />
         <Copyright />
