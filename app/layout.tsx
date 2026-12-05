@@ -8,6 +8,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/Footer";
 import Copyright from "@/components/Copyright";
 import SmoothScroll from "@/components/SmoothScroll";
+import JsonLd from "@/components/JsonLd";
+import { organizationSchema } from "@/lib/schema";
 import {
   GA_MEASUREMENT_ID,
   SITE_DESCRIPTION,
@@ -41,11 +43,11 @@ export const metadata: Metadata = {
     "Philippines",
   ],
   authors: [{ name: SITE_NAME }],
-  alternates: { canonical: "/" },
+  // No canonical or og:url here: each page sets its own through pageMetadata(),
+  // so a page that forgets cannot inherit the homepage's canonical.
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    url: "/",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: SITE_SHORT_DESCRIPTION,
@@ -66,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", "font-sans", minion.variable)}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={organizationSchema()} />
         <SmoothScroll />
         <Navbar />
         <main>{children}</main>

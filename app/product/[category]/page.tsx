@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import ProductCard from "@/components/product/ProductCard";
 import { isProductCategory, productCategoryInfo } from "@/data/Products";
 import { pageMetadata, SITE_NAME } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 type Props = {
   params: Promise<{
@@ -37,6 +39,12 @@ export default async function ProductCategoryPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: categoryData.title, path: `/product/${category}` },
+        ])}
+      />
       <section className="pt-25! lg:pt-30! border flex flex-col gap-9 bg-ivory text-dark">
         <h1>{categoryData.title}</h1>
         <p>{categoryData.description}</p>

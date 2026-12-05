@@ -11,6 +11,8 @@ import {
 } from "@/data/Products";
 import { ButtonPrimary } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, productSchema } from "@/lib/schema";
 
 type Props = {
   params: Promise<{
@@ -59,6 +61,22 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          productSchema(category, product),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            {
+              name: productCategoryInfo[category].title,
+              path: `/product/${category}`,
+            },
+            {
+              name: product.productName,
+              path: `/product/${category}/${product.productLink}`,
+            },
+          ]),
+        ]}
+      />
       <section className="border pt-25! bg-yellow1 flex flex-col justify-center items-center lg:items-start">
         <p className="mb-4">
           <Link href={`/product/${category}`}>
