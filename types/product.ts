@@ -36,4 +36,5 @@ export type ProductCategory =
     | "housekeeping"
     | "lobby-products"
     | "restaurant-supplies"
-    | "leather-products";
+    | "leather-products"
+    | "electronic-equipment";

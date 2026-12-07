@@ -48,4 +48,11 @@ export const ProductCategoriesData = [
         href: "/product/leather-products",
         description: "Elevate guest rooms and service points with coordinated leather compendiums, tissue holders, bill holders, and desk accessories."
     },
+    {
+        image: "electronic.webp",
+        alt: "Hotel electronic equipment in the Philippines",
+        title: "Electronic Equipment",
+        href: "/product/electronic-equipment",
+        description: "In-room safes, electric kettles, alarm clocks, hair dryers, body scales, and telephones that keep guest rooms comfortable and secure."
+    },
 ]

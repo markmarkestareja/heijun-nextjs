@@ -6,6 +6,7 @@ import { ProductHousekeeping } from "@/data/ProductHousekeeping";
 import { ProductLobby } from "@/data/ProductLobby";
 import { ProductRestaurant } from "@/data/ProductRestaurant";
 import { ProductLeather } from "@/data/ProductLeather";
+import { ProductElectronic } from "@/data/ProductElectronic";
 
 export const productsByCategory: Record<ProductCategory, Product[]> = {
   "hotel-amenities": ProductHotelAmenities,
@@ -15,6 +16,7 @@ export const productsByCategory: Record<ProductCategory, Product[]> = {
   "lobby-products": ProductLobby,
   "restaurant-supplies": ProductRestaurant,
   "leather-products": ProductLeather,
+  "electronic-equipment": ProductElectronic,
 };
 
 export const productCategoryInfo: Record<
@@ -55,6 +57,11 @@ export const productCategoryInfo: Record<
     title: "Leather Products",
     description:
       "Coordinated leather compendiums, tissue holders, bill holders, and desk accessories that give guest rooms and dining tables a refined, polished look.",
+  },
+  "electronic-equipment": {
+    title: "Electronic Equipment",
+    description:
+      "In-room safes, electric kettles, alarm clocks, hair dryers, body scales, and telephones that keep guest rooms comfortable and secure.",
   },
 };
 

@@ -1,7 +1,7 @@
 import { Product } from "@/types/product";
 
-// Product images are not added yet. Save each one as
-// public/images/product/housekeeping/<productImage>.webp
+// Product images live at public/images/product/housekeeping/<productImage>.webp
+// Still missing: hotel-floor-sign-stand, hotel-garbage-dustbin
 
 export const ProductHousekeeping: Product[] = [
   {

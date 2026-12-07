@@ -1,7 +1,6 @@
 import { Product } from "@/types/product";
 
-// Product images are not added yet. Save each one as
-// public/images/product/restaurant-supplies/<productImage>.webp
+// Product images live at public/images/product/restaurant-supplies/<productImage>.webp
 
 export const ProductRestaurant: Product[] = [
   {
@@ -286,170 +285,46 @@ export const ProductRestaurant: Product[] = [
   },
   {
     id: 86,
-    productName: "Table",
+    productName: "Dining & Tabletop Supplies",
     productDescription:
-      "Round and IBM banquet tables for restaurants, function rooms, and events.",
-    productImage: "restaurant-banquet-table",
+      "Everything for a complete restaurant or banquet table: round and IBM banquet tables, ghost and banquet chairs, spandex chair covers, table cloths and napkins in various designs, stainless steel flatware, ice buckets, and ABS serving trays.",
+    productImage: "restaurant-dining-tabletop-supplies",
     productImageAlt:
-      "Round banquet table for restaurants and events",
-    productLink: "restaurant-banquet-table",
+      "Round banquet table with red table cloth, napkins, flatware, ice bucket, and covered banquet chairs",
+    productLink: "restaurant-dining-tabletop-supplies",
     productDetails: [
       {
-        label: "Types",
-        value: "Round & IBM Table",
+        label: "Table",
+        value: "Round & IBM Table; Plywood & Fireproof Board tabletop",
       },
       {
-        label: "Tabletop Material",
-        value: "Plywood & Fireproof Board",
+        label: "Table Cloth & Napkin",
+        value: "80% Polyester & 20% Cotton; various designs",
       },
-    ],
-    metaTitle:
-      "Banquet Table | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Explore round and IBM banquet tables from Heijun with plywood and fireproof board tops for hotels and events.",
-  },
-  {
-    id: 87,
-    productName: "Chair",
-    productDescription:
-      "Ghost and banquet chairs for restaurants, ballrooms, and function rooms.",
-    productImage: "restaurant-banquet-chair",
-    productImageAlt:
-      "Banquet chairs for restaurants and events",
-    productLink: "restaurant-banquet-chair",
-    productDetails: [
       {
-        label: "Finishes",
+        label: "Chair",
         value: "Ghost & Banquet Chair",
       },
-    ],
-    metaTitle:
-      "Banquet Chair | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Shop ghost and banquet chairs from Heijun for hotel restaurants, ballrooms, and events.",
-  },
-  {
-    id: 88,
-    productName: "Chair Cover",
-    productDescription:
-      "Spandex chair covers in various designs to dress banquet chairs for weddings, events, and formal dining.",
-    productImage: "restaurant-chair-cover",
-    productImageAlt:
-      "Red spandex banquet chair covers",
-    productLink: "restaurant-chair-cover",
-    productDetails: [
       {
-        label: "Material",
-        value: "Spandex",
+        label: "Chair Cover",
+        value: "Spandex; various designs",
       },
       {
-        label: "Designs",
-        value: "Choose various designs",
+        label: "Flatware",
+        value: "Stainless Steel Dinner Knife, Dinner Fork, Dinner Spoon, Soup Spoon & Tea Spoon",
+      },
+      {
+        label: "Ice Bucket",
+        value: "Stainless Steel; 140 x 140 x 155mm; 1.6L",
+      },
+      {
+        label: "Tray",
+        value: "ABS; Round & Rectangular",
       },
     ],
     metaTitle:
-      "Spandex Chair Cover | Heijun Hotel Supply & General Merchandise",
+      "Dining & Tabletop Supplies | Heijun Hotel Supply & General Merchandise",
     metaDescription:
-      "Explore spandex chair covers from Heijun in various designs for banquets, weddings, and events.",
-  },
-  {
-    id: 89,
-    productName: "Table Cloth & Napkin",
-    productDescription:
-      "Table cloths and napkins in a durable polyester-cotton blend, available in various designs for restaurants and banquets.",
-    productImage: "restaurant-table-cloth-napkin",
-    productImageAlt:
-      "Red table cloth and napkins on a banquet table",
-    productLink: "restaurant-table-cloth-napkin",
-    productDetails: [
-      {
-        label: "Material",
-        value: "80% Polyester & 20% Cotton",
-      },
-      {
-        label: "Designs",
-        value: "Choose various designs",
-      },
-    ],
-    metaTitle:
-      "Table Cloth & Napkin | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Shop polyester-cotton table cloths and napkins from Heijun in various designs for restaurants and banquets.",
-  },
-  {
-    id: 90,
-    productName: "Flatware",
-    productDescription:
-      "Stainless steel flatware for restaurant and banquet place settings, including dinner knife, dinner fork, dinner spoon, soup spoon, and tea spoon.",
-    productImage: "restaurant-flatware",
-    productImageAlt:
-      "Stainless steel dinner knife, fork, and spoons",
-    productLink: "restaurant-flatware",
-    productDetails: [
-      {
-        label: "Includes",
-        value: "Dinner Knife, Dinner Fork, Dinner Spoon, Soup Spoon, & Tea Spoon",
-      },
-      {
-        label: "Material",
-        value: "Stainless Steel",
-      },
-    ],
-    metaTitle:
-      "Stainless Steel Flatware | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Explore stainless steel dinner knives, forks, and spoons from Heijun for hotel restaurants and banquets.",
-  },
-  {
-    id: 91,
-    productName: "Ice Bucket",
-    productDescription:
-      "Stainless steel ice bucket for chilling wine and drinks at the table or in guest rooms.",
-    productImage: "restaurant-ice-bucket",
-    productImageAlt:
-      "Stainless steel ice bucket",
-    productLink: "restaurant-ice-bucket",
-    productDetails: [
-      {
-        label: "Material",
-        value: "Stainless Steel",
-      },
-      {
-        label: "Size",
-        value: "140 x 140 x 155mm",
-      },
-      {
-        label: "Capacity",
-        value: "1.6L",
-      },
-    ],
-    metaTitle:
-      "Stainless Steel Ice Bucket | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Shop 1.6L stainless steel ice buckets from Heijun for restaurants, bars, and guest rooms.",
-  },
-  {
-    id: 92,
-    productName: "Tray",
-    productDescription:
-      "ABS serving tray in round and rectangular shapes for restaurant and room service.",
-    productImage: "restaurant-serving-tray",
-    productImageAlt:
-      "Round and rectangular ABS serving trays",
-    productLink: "restaurant-serving-tray",
-    productDetails: [
-      {
-        label: "Shapes",
-        value: "Round & Rectangular",
-      },
-      {
-        label: "Material",
-        value: "ABS",
-      },
-    ],
-    metaTitle:
-      "Serving Tray | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Explore round and rectangular ABS serving trays from Heijun for hotel restaurants and room service.",
+      "Shop banquet tables, chairs, chair covers, table cloths and napkins, flatware, ice buckets, and serving trays from Heijun for hotel restaurants and events.",
   },
 ];
