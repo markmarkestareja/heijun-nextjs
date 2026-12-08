@@ -49,7 +49,7 @@ export default async function ProductCategoryPage({ params }: Props) {
         <h1 className="hero-in-soft">{categoryData.title}</h1>
         <p className="hero-in" style={{ "--d": "150ms" } as React.CSSProperties}>{categoryData.description}</p>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-7">
           <ProductCard productCategory={category} />
         </div>
       </section>
