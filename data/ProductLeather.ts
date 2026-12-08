@@ -1,7 +1,6 @@
 import { Product } from "@/types/product";
 
-// Product images are not added yet. Save each one as
-// public/images/product/leather-products/<productImage>.webp
+// Product images live at public/images/product/leather-products/<productImage>.webp
 
 export const ProductLeather: Product[] = [
   {
@@ -11,7 +10,7 @@ export const ProductLeather: Product[] = [
       "Leather compendium for guest room directories, room service menus, and hotel information, giving every room a polished, coordinated look.",
     productImage: "leather-compendium",
     productImageAlt:
-      "Black leather compendium binder for hotel guest rooms",
+      "Black leather ring-binder compendiums for hotel guest rooms, one closed and one open",
     productLink: "leather-compendium",
     productDetails: [
       {
@@ -51,7 +50,7 @@ export const ProductLeather: Product[] = [
       "Leather bill holder for presenting checks and receipts at restaurants, bars, and front desks.",
     productImage: "leather-bill-holder",
     productImageAlt:
-      "Black leather bill holder",
+      "Black leather bill holders, one closed and one open",
     productLink: "leather-bill-holder",
     productDetails: [
       {
@@ -71,7 +70,7 @@ export const ProductLeather: Product[] = [
       "Leather-finished ice bucket with lid and tongs for in-room minibars and suites.",
     productImage: "leather-ice-bucket",
     productImageAlt:
-      "Black leather ice bucket with lid and tongs",
+      "Black leather ice bucket with lid, tray, and tongs",
     productLink: "leather-ice-bucket",
     productDetails: [
       {
