@@ -37,7 +37,7 @@ export default function Footer() {
               <Link href="/faq" className="link-draw">FAQ</Link>
             </li>
             <li>
-              <Link href="/locations/angeles-city" className="link-draw">Angeles City Branch</Link>
+              <Link href="/locations/angeles-city" className="link-draw">Angeles Branch</Link>
             </li>
             <li>
               <Link href="/locations/boracay" className="link-draw">Boracay Branch</Link>
