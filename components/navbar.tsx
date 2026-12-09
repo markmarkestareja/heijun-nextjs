@@ -16,6 +16,11 @@ type NavbarProps = {
 const linkClass =
   "link-draw text-[20px] font-normal text-[#704D00] hover:text-[#A87500]";
 
+/* Ask for Quotation call-to-action: same red sweep-on-hover style as
+   ButtonPrimary, as a plain Link so the mobile menu can close on click. */
+const contactCtaClass =
+  "inline-block rounded-full bg-linear-to-r from-[#ee0000] via-[#b50202] to-[#ee0000] bg-size-[200%_100%] bg-left text-center font-medium text-white transition-all duration-500 hover:bg-right hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(181,2,2,0.7)] active:bg-[hsla(0,100%,47%,0.6)]";
+
 export default function Navbar({ categories }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -110,8 +115,8 @@ export default function Navbar({ categories }: NavbarProps) {
             </div>
           </div>
 
-          <Link href="/contact" className={linkClass}>
-            Contact
+          <Link href="/contact" className={`${contactCtaClass} whitespace-nowrap px-5 py-2 text-[18px]`}>
+            Ask for Quotation
           </Link>
         </div>
 
@@ -179,9 +184,9 @@ export default function Navbar({ categories }: NavbarProps) {
           <Link
             href="/contact"
             onClick={closeAll}
-            className="font-medium text-[#704D00]"
+            className={`${contactCtaClass} mt-2 w-full py-2.5 text-[17px]`}
           >
-            Contact
+            Ask for Quotation
           </Link>
         </div>
       )}

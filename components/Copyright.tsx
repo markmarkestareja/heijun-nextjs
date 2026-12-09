@@ -7,7 +7,7 @@ export default function Copyright() {
       <Image src="/images/home/footer-img.webp" alt="" fill 
         className="object-cover"/>
         <p
-            className="absolute bottom-0 w-full text-center bg-amber-50/50 p-2"
+            className="absolute bottom-0 w-full text-center bg-amber-50/50 p-2 text-sm!"
         >©{new Date().getFullYear()} HEIJUN Hotel Supply &amp; Gen. Merchandise. All Rights Reserved.</p>
     </div>
   );

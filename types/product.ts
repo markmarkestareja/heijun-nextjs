@@ -10,6 +10,10 @@ export interface Product {
     productName: string;
     /** Shorter name for product cards; the full productName stays on the product page. */
     cardName?: string;
+    /** Optional one-line spec under the card name, e.g. "20ml". Hidden when empty. */
+    spec?: string;
+    /** Optional short label in the card's top-left corner, e.g. "New". */
+    badge?: string;
     productDescription?: string;
     productImage: string;
     productImageAlt: string;

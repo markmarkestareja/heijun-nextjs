@@ -1,7 +1,6 @@
 import { Product } from "@/types/product";
 
 // Product images live at public/images/product/housekeeping/<productImage>.webp
-// Still missing: hotel-floor-sign-stand, hotel-garbage-dustbin
 
 export const ProductHousekeeping: Product[] = [
   {
@@ -51,7 +50,7 @@ export const ProductHousekeeping: Product[] = [
       "Fold-out floor sign stand that warns guests and staff of wet or freshly cleaned floors, helping keep lobbies, hallways, and restrooms safe during cleaning.",
     productImage: "hotel-floor-sign-stand",
     productImageAlt:
-      "Yellow cleaning in progress floor sign stand",
+      "Yellow wet floor and cleaning in progress floor sign stands",
     productLink: "hotel-floor-sign-stand",
     productDetails: [
       {
@@ -71,7 +70,7 @@ export const ProductHousekeeping: Product[] = [
       "Large wheeled garbage dustbin with a hinged lid for back-of-house and outdoor waste collection in hotels, resorts, and other hospitality properties.",
     productImage: "hotel-garbage-dustbin",
     productImageAlt:
-      "Wheeled garbage dustbin with hinged lid",
+      "Green and black wheeled garbage dustbins with hinged lids",
     productLink: "hotel-garbage-dustbin",
     productDetails: [
       {
