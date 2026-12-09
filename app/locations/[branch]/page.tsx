@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/motion/Reveal";
 import { ButtonPrimary } from "@/components/ui/button";
-import { productCategoryInfo } from "@/data/Products";
+import ProductCategoryGrid from "@/components/ProductCategoryGrid";
 import { BRANCHES, CONFIRM, getBranch } from "@/lib/business";
 import { breadcrumbSchema, localBusinessSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
@@ -128,45 +128,18 @@ export default async function LocationPage({ params }: Props) {
         </Reveal>
       </section>
 
-      <section className="flex flex-col lg:flex-row gap-9">
-        <Reveal className="flex flex-col gap-4 flex-1">
-          <h2 className="text-left!">Areas We Serve</h2>
-          <p>{branch.nearbyNote}</p>
-          <ul className="list-disc pl-6 flex flex-col gap-1">
-            {branch.areasServed.map((area) => (
-              <li key={area}>{area}</li>
-            ))}
-          </ul>
-          <p className="text-sm!">Delivery coverage and fees: {CONFIRM}</p>
+      <section className="flex flex-col gap-9">
+        <Reveal className="flex flex-col gap-4">
+          <h2 className="text-left!">Products Available from {branch.name}</h2>
+          <p>
+            Browse our catalog below, then send us your list. Stock carried at
+            this branch: {CONFIRM}
+          </p>
         </Reveal>
-        <Reveal delay={150} className="flex flex-col gap-4 flex-1">
-          <h2 className="text-left!">Who We Supply</h2>
-          <ul className="list-disc pl-6 flex flex-col gap-1">
-            {branch.whoWeServe.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Reveal>
+        <ProductCategoryGrid />
       </section>
 
-      <Reveal as="section" className="flex flex-col gap-4 bg-ivory text-dark">
-        <h2 className="text-left!">Products Available from {branch.name}</h2>
-        <p>
-          Browse our catalog below, then send us your list. Stock carried at
-          this branch: {CONFIRM}
-        </p>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {Object.entries(productCategoryInfo).map(([slug, info]) => (
-            <li key={slug}>
-              <Link href={`/product/${slug}`} className="underline font-semibold">
-                {info.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-
-      <Reveal as="section" className="flex flex-col gap-4 items-start">
+      <Reveal as="section" className="flex flex-col gap-4 items-start bg-ivory text-dark">
         <h2 className="text-left!">Get a Quote</h2>
         <p className="max-w-250">
           Tell us your property, the products and quantities you need, and when
