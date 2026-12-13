@@ -39,7 +39,7 @@ export const ProductLinenTowel: Product[] = [
       },
     ],
     metaTitle:
-      "Mattress Protector for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Mattress Protector for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Explore cotton mattress protectors from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in Single, Double, Queen, Eastern King, and Western King sizes.",
   },
@@ -55,7 +55,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-duvet-filler",
     productDetails: [],
     metaTitle:
-      "Hotel Duvet Filler for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Hotel Duvet Filler for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Shop soft duvet fillers from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in multiple bed sizes.",
   },
@@ -70,7 +70,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-duvet-cover",
     productDetails: [],
     metaTitle:
-      "Hotel Duvet Cover for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Hotel Duvet Cover for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Explore Grade A Pakistan cotton duvet covers from Heijun for hotels, resorts, inns, and hospitality accommodations, available in plain white and stripe styles with multiple thread count options.",
   },
@@ -85,7 +85,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-flat-sheet",
     productDetails: [],
     metaTitle:
-      "Hotel Flat Sheet for Hospitality Bedding | Heijun Hotel Supply & General Merchandise",
+      "Hotel Flat Sheet for Hospitality Bedding | Heijun Hotel Supply",
     metaDescription:
       "Shop Grade A Pakistan cotton flat sheets from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in multiple bed sizes, styles, and thread counts.",
   },
@@ -100,7 +100,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-fitted-sheet",
     productDetails: [],
     metaTitle:
-      "Hotel Fitted Sheet for Hospitality Bedding | Heijun Hotel Supply & General Merchandise",
+      "Hotel Fitted Sheet for Hospitality Bedding | Heijun Hotel Supply",
     metaDescription:
       "Explore Grade A Pakistan cotton fitted sheets from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in multiple sizes, styles, and thread counts.",
   },
@@ -115,7 +115,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-pillow",
     productDetails: [],
     metaTitle:
-      "Hotel Pillow for Hospitality Guest Rooms | Heijun Hotel Supply & General Merchandise",
+      "Hotel Pillow for Hospitality Guest Rooms | Heijun Hotel Supply",
     metaDescription:
       "Explore soft pillows from Heijun with hypoallergenic microfiber filling for hotels, resorts, inns, and other hospitality accommodations, available in multiple sizes and weights.",
   },
@@ -130,7 +130,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-pillow-protector",
     productDetails: [],
     metaTitle:
-      "Hotel Pillow Protector for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Hotel Pillow Protector for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Shop pillow protectors from Heijun for hotels, resorts, inns, and other hospitality accommodations, designed to provide an additional protective layer for guest pillows.",
   },
@@ -145,7 +145,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-pillow-case",
     productDetails: [],
     metaTitle:
-      "Hotel Pillow Case for Hospitality Bedding | Heijun Hotel Supply & General Merchandise",
+      "Hotel Pillow Case for Hospitality Bedding | Heijun Hotel Supply",
     metaDescription:
       "Explore Grade A Pakistan cotton pillow cases from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in multiple thread counts and style options.",
   },
@@ -160,7 +160,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-throw-pillow",
     productDetails: [],
     metaTitle:
-      "Hotel Throw Pillow for Hospitality Interiors | Heijun Hotel Supply & General Merchandise",
+      "Hotel Throw Pillow for Hospitality Interiors | Heijun Hotel Supply",
     metaDescription:
       "Discover soft throw pillows from Heijun for hotel rooms, resorts, inns, suites, and other hospitality interiors, with pillow cases available in a variety of swatches.",
   },
@@ -175,7 +175,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-bed-runner-bed-skirt",
     productDetails: [],
     metaTitle:
-      "Hotel Bed Runner & Bed Skirt for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Hotel Bed Runner & Bed Skirt for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Explore bed runners and bed skirts from Heijun for hotels, resorts, inns, and other hospitality accommodations, available in various swatches and sizes.",
   },
@@ -190,7 +190,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-guest-slippers",
     productDetails: [],
     metaTitle:
-      "Hotel Guest Slippers for Hospitality | Heijun Hotel Supply & General Merchandise",
+      "Hotel Guest Slippers for Hospitality | Heijun Hotel Supply",
     metaDescription:
       "Shop guest slippers from Heijun for hotels, resorts, spas, inns, and other hospitality accommodations, available in non-woven, brushed, and plush towel fabrics with various colors and designs.",
   },
@@ -205,9 +205,9 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-hand-towel",
     productDetails: [],
     metaTitle:
-      "Hotel Hand Towel | Heijun Hotel Supply & General Merchandise",
+      "Hotel Hand Towel | Heijun Hotel Supply",
     metaDescription:
-      "Explore hotel hand towels from Heijun HotelSup, available in multiple sizes and weights for guest bathrooms, hotels, resorts, and hospitality use.",
+      "Explore hotel hand towels from Heijun Hotel Supply, available in multiple sizes and weights for guest bathrooms, hotels, resorts, and hospitality use.",
   },
   {
     id: 29,
@@ -220,9 +220,9 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-face-towel",
     productDetails: [],
     metaTitle:
-      "Hotel Face Towel | Heijun Hotel Supply & General Merchandise",
+      "Hotel Face Towel | Heijun Hotel Supply",
     metaDescription:
-      "Shop hotel face towels from Heijun HotelSup, available in multiple sizes and weights for hotels, resorts, spas, and hospitality guest bathrooms.",
+      "Shop hotel face towels from Heijun Hotel Supply, available in multiple sizes and weights for hotels, resorts, spas, and hospitality guest bathrooms.",
   },
   {
     id: 30,
@@ -235,7 +235,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-bathrobe",
     productDetails: [],
     metaTitle:
-      "Hotel Bathrobe for Hospitality Guest Rooms | Heijun Hotel Supply & General Merchandise",
+      "Hotel Bathrobe for Hospitality Guest Rooms | Heijun Hotel Supply",
     metaDescription:
       "Discover bathrobes from Heijun for hotels, resorts, spas, inns, and other hospitality accommodations, available in velvet pile and waffle styles with multiple sizes and weight options.",
   },
@@ -250,7 +250,7 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-bath-mat",
     productDetails: [],
     metaTitle:
-      "Hotel Bath Mat for Hospitality Bathrooms | Heijun Hotel Supply & General Merchandise",
+      "Hotel Bath Mat for Hospitality Bathrooms | Heijun Hotel Supply",
     metaDescription:
       "Explore bath mats from Heijun for hotels, resorts, spas, inns, and other hospitality accommodations, available in plain, frame, Greek border, and foot print designs.",
   },
@@ -265,9 +265,9 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-bath-towel",
     productDetails: [],
     metaTitle:
-      "Hotel Bath Towel | Heijun Hotel Supply & General Merchandise",
+      "Hotel Bath Towel | Heijun Hotel Supply",
     metaDescription:
-      "Explore hotel bath towels from Heijun HotelSup, available in multiple sizes and weights for hotels, resorts, spas, and guest bathrooms.",
+      "Explore hotel bath towels from Heijun Hotel Supply, available in multiple sizes and weights for hotels, resorts, spas, and guest bathrooms.",
   },
   {
     id: 33,
@@ -280,9 +280,9 @@ export const ProductLinenTowel: Product[] = [
     productLink: "hotel-resort-pool-towel",
     productDetails: [],
     metaTitle:
-      "Hotel & Resort Pool Towel | Heijun Hotel Supply & General Merchandise",
+      "Hotel & Resort Pool Towel | Heijun Hotel Supply",
     metaDescription:
-      "Shop hotel and resort pool towels from Heijun HotelSup, available in multiple striped colors and weights for pools, spas, and hospitality facilities.",
+      "Shop hotel and resort pool towels from Heijun Hotel Supply, available in multiple striped colors and weights for pools, spas, and hospitality facilities.",
   },
 ];
 

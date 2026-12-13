@@ -35,7 +35,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Paper Glass Coaster | Heijun Hotel Supply & General Merchandise",
+      "Paper Glass Coaster | Heijun Hotel Supply",
     metaDescription:
       "Order absorbent paper glass coasters from Heijun with free logo printing for 5,000 pieces or more, for hotels, restaurants, and bars.",
   },
@@ -59,7 +59,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Restaurant Placemats | Heijun Hotel Supply & General Merchandise",
+      "Restaurant Placemats | Heijun Hotel Supply",
     metaDescription:
       "Shop washable, stain- and mildew-resistant placemats from Heijun for restaurants and hotel dining, in several color combinations.",
   },
@@ -95,7 +95,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Porcelain Coffee Cup Set | Heijun Hotel Supply & General Merchandise",
+      "Porcelain Coffee Cup Set | Heijun Hotel Supply",
     metaDescription:
       "Explore stackable porcelain coffee cup sets with saucer and teaspoon from Heijun for hotels, restaurants, and cafés.",
   },
@@ -127,7 +127,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Highball Glass | Heijun Hotel Supply & General Merchandise",
+      "Highball Glass | Heijun Hotel Supply",
     metaDescription:
       "Shop clear 240ml highball glasses from Heijun for hotel restaurants, bars, and guest rooms.",
   },
@@ -163,7 +163,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Paper Glass Cover | Heijun Hotel Supply & General Merchandise",
+      "Paper Glass Cover | Heijun Hotel Supply",
     metaDescription:
       "Order paper glass covers from Heijun in 70mm and 90mm, with free logo printing for 5,000 pieces or more.",
   },
@@ -191,7 +191,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Swing-Top Glass Bottle | Heijun Hotel Supply & General Merchandise",
+      "Swing-Top Glass Bottle | Heijun Hotel Supply",
     metaDescription:
       "Shop 500ml swing-top glass bottles from Heijun for serving water and drinks in hotels and restaurants.",
   },
@@ -211,7 +211,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Restaurant Service Cart & Food Trolley | Heijun Hotel Supply & General Merchandise",
+      "Restaurant Service Cart & Food Trolley | Heijun Hotel Supply",
     metaDescription:
       "Explore service carts and food trolleys from Heijun in a wide range of designs for hotel restaurants and room service.",
   },
@@ -235,7 +235,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Stainless Steel Tray Stand | Heijun Hotel Supply & General Merchandise",
+      "Stainless Steel Tray Stand | Heijun Hotel Supply",
     metaDescription:
       "Shop sturdy stainless steel tray stands from Heijun that hold standard to large oval trays for restaurant service.",
   },
@@ -255,7 +255,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Portable Divider | Heijun Hotel Supply & General Merchandise",
+      "Portable Divider | Heijun Hotel Supply",
     metaDescription:
       "Inquire about folding portable dividers from Heijun for restaurants, function rooms, and events.",
   },
@@ -279,7 +279,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Mobile Bar | Heijun Hotel Supply & General Merchandise",
+      "Mobile Bar | Heijun Hotel Supply",
     metaDescription:
       "Shop iron and wood mobile bars on wheels from Heijun for hotel events, poolside service, and banquets.",
   },
@@ -323,7 +323,7 @@ export const ProductRestaurant: Product[] = [
       },
     ],
     metaTitle:
-      "Dining & Tabletop Supplies | Heijun Hotel Supply & General Merchandise",
+      "Dining & Tabletop Supplies | Heijun Hotel Supply",
     metaDescription:
       "Shop banquet tables, chairs, chair covers, table cloths and napkins, flatware, ice buckets, and serving trays from Heijun for hotel restaurants and events.",
   },

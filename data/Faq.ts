@@ -6,7 +6,7 @@ import { CONFIRM } from "@/lib/business";
  */
 export const FAQS: { question: string; answer: string }[] = [
   {
-    question: "What does Heijun Hotel Supplies sell?",
+    question: "What does Heijun Hotel Supply sell?",
     answer:
       "Heijun sells hotel supplies wholesale: hotel amenities and toiletries, bed linens and towels, pillows, guest room supplies, housekeeping trolleys and tools, lobby products, restaurant supplies and leather accessories. We supply hotels, resorts, inns and restaurants in the Philippines from our branches in Angeles City, Pampanga and Boracay, Aklan.",
   },

@@ -12,7 +12,7 @@ import {
 import { ButtonPrimary } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, productSchema } from "@/lib/schema";
+import { breadcrumbSchema } from "@/lib/schema";
 
 type Props = {
   params: Promise<{
@@ -62,8 +62,9 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <JsonLd
+        // No Product markup: Google only accepts it with a price, rating or
+        // reviews, and Heijun sells on quotes. See productSchema in lib/schema.ts.
         data={[
-          productSchema(category, product),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             {

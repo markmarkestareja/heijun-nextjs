@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product/ProductCard";
 import { isProductCategory, productCategoryInfo } from "@/data/Products";
-import { pageMetadata, SITE_NAME } from "@/lib/site";
+import { pageMetadata, SITE_SHORT_NAME } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, description } = productCategoryInfo[category];
 
   return pageMetadata({
-    title: `${title} | ${SITE_NAME}`,
+    title: `${title} | ${SITE_SHORT_NAME}`,
     description,
     path: `/product/${category}`,
   });

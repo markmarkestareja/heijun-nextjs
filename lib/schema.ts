@@ -73,6 +73,11 @@ function productImageUrl(category: ProductCategory, product: Product) {
   return fs.existsSync(onDisk) ? absolute(relative) : undefined;
 }
 
+/**
+ * Not used for now: Google rejects Product markup that has no price, rating or
+ * reviews, and prices are not published. Add it back to the product page's
+ * JsonLd once the client publishes prices (as an `offers` field).
+ */
 export function productSchema(category: ProductCategory, product: Product) {
   const image = productImageUrl(category, product);
   return {

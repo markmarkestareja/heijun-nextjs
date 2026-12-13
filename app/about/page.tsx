@@ -7,9 +7,9 @@ import BrandLogos from '@/components/BrandLogos';
 import CTA from '@/components/home/CTA';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Us | Heijun Hotel Supplies & General Merchandise',
+  title: 'About Us | Heijun Hotel Supply',
   description:
-    'Learn about Heijun Hotel Supplies & General Merchandise, a trusted wholesale partner for hotel linens, towels, and amenities in the Philippines.',
+    'Learn about Heijun Hotel Supply & General Merchandise, a trusted wholesale partner for hotel linens, towels, and amenities in the Philippines.',
   path: '/about',
 });
 

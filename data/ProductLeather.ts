@@ -19,7 +19,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Leather Compendium | Heijun Hotel Supply & General Merchandise",
+      "Hotel Leather Compendium | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather compendiums from Heijun for guest directories and room service menus in hotels and resorts.",
   },
@@ -39,7 +39,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Leather Tissue Holder | Heijun Hotel Supply & General Merchandise",
+      "Hotel Leather Tissue Holder | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather tissue holders from Heijun for hotel guest rooms, bathrooms, and lobbies.",
   },
@@ -59,7 +59,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Leather Bill Holder | Heijun Hotel Supply & General Merchandise",
+      "Leather Bill Holder | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather bill holders from Heijun for hotel restaurants, bars, and front desks.",
   },
@@ -79,7 +79,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Leather Ice Bucket | Heijun Hotel Supply & General Merchandise",
+      "Hotel Leather Ice Bucket | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather ice buckets with lid and tongs from Heijun for hotel minibars and suites.",
   },
@@ -99,7 +99,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Leather Pencil Cup | Heijun Hotel Supply & General Merchandise",
+      "Hotel Leather Pencil Cup | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather pencil cups from Heijun for hotel guest room desks and front desks.",
   },
@@ -119,7 +119,7 @@ export const ProductLeather: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Leather Note Holder | Heijun Hotel Supply & General Merchandise",
+      "Hotel Leather Note Holder | Heijun Hotel Supply",
     metaDescription:
       "Inquire about leather note holders from Heijun for hotel guest room desks and bedside tables.",
   },

@@ -44,7 +44,7 @@ export const BRANCHES: Branch[] = [
   {
     slug: "angeles-city",
     name: "Angeles City",
-    fullName: "Heijun Hotel Supplies & General Merchandise – Angeles City",
+    fullName: "Heijun Hotel Supply & General Merchandise – Angeles City",
     streetAddress:
       "Blk. 7 Lot 1 Malabanias Rd. cor. Josefa St., Josefa Subd., Malabanias",
     addressLocality: "Angeles City",
@@ -75,7 +75,7 @@ export const BRANCHES: Branch[] = [
   {
     slug: "boracay",
     name: "Boracay",
-    fullName: "Heijun Hotel Supplies & General Merchandise – Boracay",
+    fullName: "Heijun Hotel Supply & General Merchandise – Boracay",
     streetAddress: "Lovell's Compound, Main Road, Balabag",
     addressLocality: "Malay",
     addressRegion: "Aklan",

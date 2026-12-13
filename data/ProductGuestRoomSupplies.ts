@@ -28,7 +28,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Shoe Horn | Heijun Hotel Supply & General Merchandise",
+      "Hotel Shoe Horn | Heijun Hotel Supply",
     metaDescription:
       "Shop wooden hotel shoe horns from Heijun in Natural and Walnut finishes, a practical guest room accessory for hotels, resorts, and inns.",
   },
@@ -60,7 +60,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Coat Brush | Heijun Hotel Supply & General Merchandise",
+      "Hotel Coat Brush | Heijun Hotel Supply",
     metaDescription:
       "Explore wooden hotel coat brushes with horse hair bristles from Heijun, available in Natural and Walnut finishes for guest rooms.",
   },
@@ -84,7 +84,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Door Hanger | Heijun Hotel Supply & General Merchandise",
+      "Hotel Door Hanger | Heijun Hotel Supply",
     metaDescription:
       "Order hotel door hangers from Heijun in PVC, acrylic, and leather, with free logo printing for orders of at least 100 pieces.",
   },
@@ -112,7 +112,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Glass Ashtray | Heijun Hotel Supply & General Merchandise",
+      "Hotel Glass Ashtray | Heijun Hotel Supply",
     metaDescription:
       "Shop heavy-duty round glass ashtrays from Heijun with four built-in cigarette rests, for hotel guest rooms, balconies, and smoking areas.",
   },
@@ -136,7 +136,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Ironing Board | Heijun Hotel Supply & General Merchandise",
+      "Hotel Ironing Board | Heijun Hotel Supply",
     metaDescription:
       "Explore hotel ironing boards from Heijun with a steel mesh top, adjustable height, and a stable double-V tubular frame for guest rooms.",
   },
@@ -160,7 +160,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Extra Bed | Folding Rollaway Bed | Heijun Hotel Supply & General Merchandise",
+      "Hotel Extra Bed | Folding Rollaway Bed | Heijun Hotel Supply",
     metaDescription:
       "Shop foldable hotel extra beds from Heijun with a wooden headboard, heavy-duty wheels, and a 9 cm high-density sponge mattress.",
   },
@@ -197,7 +197,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Luggage Rack | Heijun Hotel Supply & General Merchandise",
+      "Hotel Luggage Rack | Heijun Hotel Supply",
     metaDescription:
       "Explore foldable hotel luggage racks from Heijun in metal and wood, available in several sizes and strap options for guest rooms.",
   },
@@ -217,7 +217,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Ergonomic Chair | Heijun Hotel Supply & General Merchandise",
+      "Hotel Ergonomic Chair | Heijun Hotel Supply",
     metaDescription:
       "Shop ergonomic mesh chairs from Heijun for hotel guest room desks, available with or without headrest.",
   },
@@ -249,7 +249,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Dental Glass | Heijun Hotel Supply & General Merchandise",
+      "Hotel Dental Glass | Heijun Hotel Supply",
     metaDescription:
       "Shop 200ml hotel dental glasses from Heijun for guest bathrooms in hotels, resorts, and inns.",
   },
@@ -281,7 +281,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Hangers | Heijun Hotel Supply & General Merchandise",
+      "Hotel Hangers | Heijun Hotel Supply",
     metaDescription:
       "Explore wood and metal hotel hangers from Heijun in curve, multi-functional, and display styles, available in Natural, Walnut, and Black.",
   },
@@ -329,7 +329,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Trash Bin | Heijun Hotel Supply & General Merchandise",
+      "Hotel Trash Bin | Heijun Hotel Supply",
     metaDescription:
       "Shop hotel trash bins from Heijun in stainless steel, wood, and metal, with sizes from 5L to 60L for guest rooms and public areas.",
   },
@@ -353,7 +353,7 @@ export const ProductGuestRoomSupplies: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Iron Holder | Heijun Hotel Supply & General Merchandise",
+      "Hotel Iron Holder | Heijun Hotel Supply",
     metaDescription:
       "Explore heat-resistant hotel iron holders from Heijun that fit most irons and mount with a hook for easy ironing board storage.",
   },

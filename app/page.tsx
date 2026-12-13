@@ -9,10 +9,10 @@ import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/JsonLd";
 import { BRANCHES } from "@/lib/business";
 import { localBusinessSchema } from "@/lib/schema";
-import { pageMetadata, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: SITE_NAME,
+  title: HOME_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
 });

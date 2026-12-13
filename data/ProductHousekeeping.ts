@@ -19,7 +19,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Housekeeping Trolley | Heijun Hotel Supply & General Merchandise",
+      "Hotel Housekeeping Trolley | Heijun Hotel Supply",
     metaDescription:
       "Shop hotel housekeeping trolleys from Heijun to keep cleaning supplies, linens, and amenities organized during daily room service.",
   },
@@ -39,7 +39,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Housekeeping Cart | Heijun Hotel Supply & General Merchandise",
+      "Hotel Housekeeping Cart | Heijun Hotel Supply",
     metaDescription:
       "Explore hotel housekeeping carts from Heijun for collecting and transporting linens and laundry in hotels, resorts, and inns.",
   },
@@ -59,7 +59,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Floor Sign Stand | Heijun Hotel Supply & General Merchandise",
+      "Hotel Floor Sign Stand | Heijun Hotel Supply",
     metaDescription:
       "Shop floor sign stands from Heijun to mark wet floors and cleaning areas in hotel lobbies, hallways, and restrooms.",
   },
@@ -79,7 +79,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Garbage Dustbin | Heijun Hotel Supply & General Merchandise",
+      "Hotel Garbage Dustbin | Heijun Hotel Supply",
     metaDescription:
       "Explore large wheeled garbage dustbins from Heijun for back-of-house and outdoor waste collection in hotels and resorts.",
   },
@@ -99,7 +99,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Organizing Box | Heijun Hotel Supply & General Merchandise",
+      "Hotel Organizing Box | Heijun Hotel Supply",
     metaDescription:
       "Shop housekeeping organizing boxes from Heijun to keep cleaning tools and supplies sorted in hotel storerooms and carts.",
   },
@@ -119,7 +119,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Carry Caddy | Heijun Hotel Supply & General Merchandise",
+      "Hotel Carry Caddy | Heijun Hotel Supply",
     metaDescription:
       "Explore cleaning carry caddies from Heijun with compartments for spray bottles, brushes, and cloths for hotel room attendants.",
   },
@@ -139,7 +139,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Maid's Cart | Heijun Hotel Supply & General Merchandise",
+      "Hotel Maid's Cart | Heijun Hotel Supply",
     metaDescription:
       "Shop hotel maid's carts from Heijun with shelving and side bags for linens, amenities, and waste during guest room service.",
   },
@@ -159,7 +159,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Mop Bucket | Heijun Hotel Supply & General Merchandise",
+      "Hotel Mop Bucket | Heijun Hotel Supply",
     metaDescription:
       "Explore mop buckets with wringers from Heijun for efficient floor cleaning in hotels, resorts, and hospitality properties.",
   },
@@ -179,7 +179,7 @@ export const ProductHousekeeping: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Dispensers | Heijun Hotel Supply & General Merchandise",
+      "Hotel Dispensers | Heijun Hotel Supply",
     metaDescription:
       "Shop hotel dispensers from Heijun in a wide range of designs and styles for restrooms, back-of-house, and guest areas.",
   },

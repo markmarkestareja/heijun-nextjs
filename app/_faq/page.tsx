@@ -8,7 +8,7 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Hotel Supplies FAQ | Heijun Hotel Supplies & General Merchandise",
+  title: "Hotel Supplies FAQ | Heijun Hotel Supply",
   description:
     "Answers for hotel and resort buyers: delivery areas, minimum orders, custom logos and scents, lead times, payment terms, and how to request a quote from Heijun.",
   path: "/faq",

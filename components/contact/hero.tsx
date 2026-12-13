@@ -13,7 +13,7 @@ export default function ContactHero() {
         <div className="flex flex-col gap-4">
           <h1 className="hero-in-soft">What Can We Help You With?</h1>
           <p className="hero-in" style={{ "--d": "150ms" } as React.CSSProperties}>
-            If you have any inquiries about Heijun Hotel Supplies & General
+            If you have any inquiries about Heijun Hotel Supply & General
             Merchandise, please feel free to fill out the form or call or email
             us at the information provided below.
           </p>

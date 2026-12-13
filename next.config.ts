@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       { source: "/contact.php", destination: "/contact", permanent: true },
       // The branch pages were removed; send their old URLs to the contact page.
       { source: "/locations/:path*", destination: "/contact", permanent: true },
+      // Dispensers now live only under Housekeeping.
+      {
+        source: "/product/lobby-products/hotel-dispensers",
+        destination: "/product/housekeeping/hotel-dispensers",
+        permanent: true,
+      },
     ];
   },
 };

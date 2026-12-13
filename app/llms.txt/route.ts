@@ -22,7 +22,7 @@ export function GET() {
 
   const body = `# ${SITE_NAME}
 
-> Heijun Hotel Supplies & General Merchandise is a wholesale supplier of hotel supplies in the Philippines. It sells hotel amenities, linens and towels, guest room supplies, housekeeping equipment, lobby products, restaurant supplies and leather accessories to hotels, resorts, inns and restaurants, from branches in Angeles City (Pampanga) and Boracay (Aklan).
+> Heijun Hotel Supply & General Merchandise is a wholesale supplier of hotel supplies in the Philippines. It sells hotel amenities, linens and towels, guest room supplies, housekeeping equipment, lobby products, restaurant supplies and leather accessories to hotels, resorts, inns and restaurants, from branches in Angeles City (Pampanga) and Boracay (Aklan).
 
 Heijun serves Central Luzon (Angeles City, Clark, Pampanga) and Boracay, Aklan and Western Visayas. Hotel amenities can be customized to match a property's colors, fragrance and design. Buyers request a quote through the contact page or by calling a branch.
 

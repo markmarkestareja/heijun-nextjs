@@ -21,7 +21,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Electric Kettle | Heijun Hotel Supply & General Merchandise",
+      "Hotel Electric Kettle | Heijun Hotel Supply",
     metaDescription:
       "Shop electric kettles for hotel guest rooms from Heijun, available in white and stainless steel finishes.",
   },
@@ -41,7 +41,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Alarm Clock | Heijun Hotel Supply & General Merchandise",
+      "Hotel Alarm Clock | Heijun Hotel Supply",
     metaDescription:
       "Explore analog and LED digital alarm clocks from Heijun for hotel and resort guest rooms.",
   },
@@ -61,7 +61,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Hair Dryer | Heijun Hotel Supply & General Merchandise",
+      "Hotel Hair Dryer | Heijun Hotel Supply",
     metaDescription:
       "Shop compact hair dryers from Heijun for hotel and resort guest room bathrooms.",
   },
@@ -81,7 +81,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Body Scale | Heijun Hotel Supply & General Merchandise",
+      "Hotel Body Scale | Heijun Hotel Supply",
     metaDescription:
       "Explore glass digital body scales from Heijun for hotel bathrooms, spas, and fitness rooms.",
   },
@@ -101,7 +101,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Telephone | Heijun Hotel Supply & General Merchandise",
+      "Hotel Telephone | Heijun Hotel Supply",
     metaDescription:
       "Shop corded wall-mounted and desk telephones from Heijun for hotel guest rooms and bathrooms.",
   },
@@ -121,7 +121,7 @@ export const ProductElectronic: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Safety Box | Heijun Hotel Supply & General Merchandise",
+      "Hotel Safety Box | Heijun Hotel Supply",
     metaDescription:
       "Explore in-room safety boxes with electronic keypads from Heijun to keep hotel guests' valuables secure.",
   },

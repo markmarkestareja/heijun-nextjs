@@ -12,7 +12,7 @@ export default function Hero() {
         <Parallax speed={0.15}>
           <Image
             src="/images/home/heijun-hotel-supplies-philippines.webp"
-            alt="Heijun Hotel Supplies and General Merchandise in the Philippines"
+            alt="Heijun Hotel Supply & General Merchandise in the Philippines"
             fill
             sizes="100vw"
             className="object-cover hero-zoom"

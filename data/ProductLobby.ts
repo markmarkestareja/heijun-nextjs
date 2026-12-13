@@ -35,7 +35,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Luggage Trolley | Heijun Hotel Supply & General Merchandise",
+      "Hotel Luggage Trolley | Heijun Hotel Supply",
     metaDescription:
       "Shop stainless steel hotel luggage trolleys from Heijun in gold and silver, with 6\" wheels and a 30kg capacity.",
   },
@@ -67,7 +67,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Hand Luggage Trolley | Heijun Hotel Supply & General Merchandise",
+      "Hotel Hand Luggage Trolley | Heijun Hotel Supply",
     metaDescription:
       "Explore stainless steel hand luggage trolleys from Heijun in gold and silver for hotel bell staff.",
   },
@@ -103,7 +103,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Bellman's Cart | Heijun Hotel Supply & General Merchandise",
+      "Hotel Bellman's Cart | Heijun Hotel Supply",
     metaDescription:
       "Shop stainless steel bellman's carts from Heijun in gold and silver, with 6\" wheels and a 120kg capacity.",
   },
@@ -131,7 +131,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Display Stand | Heijun Hotel Supply & General Merchandise",
+      "Hotel Display Stand | Heijun Hotel Supply",
     metaDescription:
       "Explore stainless steel display stands from Heijun in gold and silver for hotel lobbies, events, and restaurants.",
   },
@@ -155,7 +155,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Stanchion Post | Heijun Hotel Supply & General Merchandise",
+      "Hotel Stanchion Post | Heijun Hotel Supply",
     metaDescription:
       "Shop stainless steel stanchion posts from Heijun with retractable belt or velvet rope, for hotel queues, events, and entrances.",
   },
@@ -183,7 +183,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Signage Stand | Heijun Hotel Supply & General Merchandise",
+      "Hotel Signage Stand | Heijun Hotel Supply",
     metaDescription:
       "Explore stainless steel signage stands from Heijun in gold and silver for hotel lobbies, hallways, and events.",
   },
@@ -211,7 +211,7 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Media Rack | Heijun Hotel Supply & General Merchandise",
+      "Hotel Media Rack | Heijun Hotel Supply",
     metaDescription:
       "Shop stainless steel media racks from Heijun in gold or silver for newspapers, magazines, and brochures in hotel lobbies.",
   },
@@ -239,28 +239,8 @@ export const ProductLobby: Product[] = [
       },
     ],
     metaTitle:
-      "Hotel Umbrella Stand | Heijun Hotel Supply & General Merchandise",
+      "Hotel Umbrella Stand | Heijun Hotel Supply",
     metaDescription:
       "Explore iron umbrella stands from Heijun with 12 locking slots for hotel and building entrances.",
-  },
-  {
-    id: 74,
-    productName: "Dispensers",
-    productDescription:
-      "Choose from a wide range of designs and styles at Heijun Hotel Supply & General Merchandise. Options include wall-mounted and refillable dispensers for soap, sanitizer, and other liquids.",
-    productImage: "hotel-dispensers",
-    productImageAlt:
-      "Wall-mounted and refillable hotel dispensers",
-    productLink: "hotel-dispensers",
-    productDetails: [
-      {
-        label: "Availability",
-        value: "Inquire now for more information",
-      },
-    ],
-    metaTitle:
-      "Hotel Dispensers | Heijun Hotel Supply & General Merchandise",
-    metaDescription:
-      "Shop hotel dispensers from Heijun in a wide range of designs and styles for lobbies, restrooms, and guest areas.",
   },
 ];

@@ -17,7 +17,7 @@ export default function Hero() {
           />
         </div>
         <p className="hero-in" style={{ "--d": "200ms" } as React.CSSProperties}>
-          HEIJUN HOTEL SUPPLIES is your trusted partner, catering to all your
+          HEIJUN HOTEL SUPPLY is your trusted partner, catering to all your
           hotel supply needs with utmost convenience.
         </p>
 
