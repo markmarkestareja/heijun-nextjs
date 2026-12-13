@@ -37,7 +37,6 @@ ${categories}
 ## Buying from Heijun
 
 - [Request a quote](${SITE_URL}/contact): Contact form, phone numbers and emails for both branches
-- [FAQ](${SITE_URL}/faq): Delivery areas, minimum orders, custom logos and scents, lead times and payment terms
 - [About Heijun](${SITE_URL}/about): Company background and the hotels and resorts it supplies
 `;
 

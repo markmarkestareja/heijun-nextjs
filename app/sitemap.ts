@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, priority: 1 },
     { url: `${SITE_URL}/about`, priority: 0.8 },
     { url: `${SITE_URL}/contact`, priority: 0.8 },
-    { url: `${SITE_URL}/faq`, priority: 0.7 },
   ];
 
   for (const [category, products] of Object.entries(productsByCategory)) {

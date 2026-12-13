@@ -33,9 +33,7 @@ export default function Footer() {
             <li>
               <Link href="/contact" className="link-draw">Contact US</Link>
             </li>
-            <li>
-              <Link href="/faq" className="link-draw">FAQ</Link>
-            </li>
+            {/* FAQ link removed while the FAQ is archived in app/_faq. */}
           </ul>
         </div>
 

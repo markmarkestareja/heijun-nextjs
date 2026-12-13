@@ -33,7 +33,9 @@ export default function SwiperCarousel() {
         navigation
         pagination={{ clickable: true }}
         loop
-        className="aspect-3/2 w-full"
+        // Arrows and the active dot use the darkest gold of the logo gradient,
+        // with a soft shadow on the arrows so they stay visible over pale photos.
+        className="aspect-3/2 w-full [--swiper-theme-color:#af821d] [&_.swiper-button-next]:drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] [&_.swiper-button-prev]:drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
       >
         {GalleryImages.map((GalleryImage, index) => (
           <SwiperSlide
