@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BRANCHES } from "@/lib/business";
 import { productCategoryInfo } from "@/data/Products";
 
@@ -14,14 +13,7 @@ export function AboutFactsText({ className = "" }: { className?: string }) {
     <p className={className}>
       Heijun Hotel Supplies &amp; General Merchandise is a Philippine
       wholesaler of hotel supplies, with branches in{" "}
-      {BRANCHES.map((branch, i) => (
-        <span key={branch.slug}>
-          {i > 0 && " and "}
-          <Link href={`/locations/${branch.slug}`} className="underline">
-            {branch.name}
-          </Link>
-        </span>
-      ))}
+      {BRANCHES.map((branch) => branch.name).join(" and ")}
       . We supply {categories.join(", ").toLowerCase()} to hotels, resorts,
       inns and restaurants.
     </p>

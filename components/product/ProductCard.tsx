@@ -15,7 +15,13 @@ const IMAGE_SIZES =
   "(min-width: 1280px) 11vw, (min-width: 1024px) 13vw, (min-width: 768px) 15vw, 30vw";
 
 export default function ProductCard({ productCategory }: ProductCardProps) {
-  const productList = productsByCategory[productCategory];
+  // Listed A to Z by the name shown on the card, so new products land in order.
+  const productList = [...productsByCategory[productCategory]].sort((a, b) =>
+    (a.cardName ?? a.productName).localeCompare(b.cardName ?? b.productName, "en", {
+      sensitivity: "base",
+      numeric: true,
+    }),
+  );
 
   return (
     <>

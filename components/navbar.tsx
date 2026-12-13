@@ -34,7 +34,7 @@ export default function Navbar({ categories }: NavbarProps) {
   };
 
   return (
-    <nav className="absolute top-0 left-0 z-20 w-full bg-white/35 px-6 py-2 md:px-10">
+    <nav className="absolute top-0 left-0 z-20 w-full bg-white/35 px-6 shadow-[0_4px_14px_-8px_rgba(112,77,0,0.18)] py-2 md:px-10">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
 
         {/* Logo */}

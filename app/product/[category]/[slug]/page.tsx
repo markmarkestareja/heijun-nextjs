@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: Props) {
         ]}
       />
       <section className="border pt-25! bg-yellow1 flex flex-col justify-center items-center lg:items-start">
-        <p className="mb-4">
+        <p className="mb-4 text-[14px]! font-bold">
           <Link href={`/product/${category}`}>
             {productCategoryInfo[category].title}
           </Link> /{" "}
@@ -133,7 +133,10 @@ export default async function ProductPage({ params }: Props) {
               </div>
             )}
 
-            <ButtonPrimary link="/contact" label="Inquire about this product" />
+            <ButtonPrimary
+              link={`/contact?${new URLSearchParams({ category, product: product.productLink })}`}
+              label="Inquire about this product"
+            />
           </div>
         </div>
       </section>

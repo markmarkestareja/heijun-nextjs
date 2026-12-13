@@ -297,35 +297,35 @@ export const ProductGuestRoomSupplies: Product[] = [
     productDetails: [
       {
         label: "Option 1",
-        value: "Stainless steel, 240 x 610mm, 20L",
-      },
-      {
-        label: "Option 2",
-        value: "Stainless steel, 170 x 220 x 340mm, 9.6L",
-      },
-      {
-        label: "Option 3",
-        value: "Stainless Steel & PP, Black & Silver, 240 x 285mm, 10L",
-      },
-      {
-        label: "Option 4",
         value: "Wood, Natural & Dark Wood, Small & Large",
       },
       {
-        label: "Option 5",
-        value: "Stainless steel, 203 x 203 x 280mm, 5L, removable inner bucket",
+        label: "Option 2",
+        value: "Stainless steel, 240 x 610mm, 20L",
       },
       {
-        label: "Option 6",
+        label: "Option 3",
         value: "Stainless steel, 380 x 880mm (60L) or 350 x 720mm (45L)",
       },
       {
-        label: "Option 7",
+        label: "Option 4",
         value: "Metal & ABS, 270 x 225mm, 10L, 2 containers",
       },
       {
-        label: "Option 8",
+        label: "Option 5",
+        value: "Stainless Steel & PP, Black & Silver, 240 x 285mm, 10L",
+      },
+      {
+        label: "Option 6",
         value: "Metal wired mesh wastebasket, round",
+      },
+      {
+        label: "Option 7",
+        value: "Stainless steel, 203 x 203 x 280mm, 5L, removable inner bucket",
+      },
+      {
+        label: "Option 8",
+        value: "Stainless steel, 170 x 220 x 340mm, 9.6L",
       },
     ],
     metaTitle:

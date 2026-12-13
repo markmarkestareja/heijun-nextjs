@@ -36,12 +36,6 @@ export default function Footer() {
             <li>
               <Link href="/faq" className="link-draw">FAQ</Link>
             </li>
-            <li>
-              <Link href="/locations/angeles-city" className="link-draw">Angeles Branch</Link>
-            </li>
-            <li>
-              <Link href="/locations/boracay" className="link-draw">Boracay Branch</Link>
-            </li>
           </ul>
         </div>
 
@@ -114,7 +108,7 @@ export default function Footer() {
 
         <div className="flex w-full min-w-0 flex-3 flex-col gap-4 items-center text-center lg:items-start lg:text-left">
           <h4>Contact Information</h4>
-          <h5><Link href="/locations/angeles-city">Angeles Branch</Link></h5>
+          <h5>Angeles Branch</h5>
           <ul className="flex w-full min-w-0 flex-col gap-2">
             
 
@@ -148,7 +142,7 @@ export default function Footer() {
               </Link>
             </li>
           </ul>
-          <h5><Link href="/locations/boracay">Boracay Branch</Link></h5>
+          <h5>Boracay Branch</h5>
           <ul className="flex w-full min-w-0 flex-col gap-2">
             
 

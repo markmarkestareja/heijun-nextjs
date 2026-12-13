@@ -29,8 +29,7 @@ export function organizationSchema() {
   };
 }
 
-const branchId = (branch: Branch) =>
-  `${SITE_URL}/locations/${branch.slug}#store`;
+const branchId = (branch: Branch) => `${SITE_URL}/#store-${branch.slug}`;
 
 export function localBusinessSchema(branch: Branch) {
   return {
@@ -38,7 +37,7 @@ export function localBusinessSchema(branch: Branch) {
     "@type": "WholesaleStore",
     "@id": branchId(branch),
     name: branch.fullName,
-    url: `${SITE_URL}/locations/${branch.slug}`,
+    url: `${SITE_URL}/contact`,
     image: LOGO_URL,
     logo: LOGO_URL,
     parentOrganization: { "@id": ORG_ID },

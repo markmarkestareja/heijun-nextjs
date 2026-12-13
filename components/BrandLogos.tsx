@@ -46,12 +46,6 @@ export default function BrandLogos() {
         ))}
       </Marquee>
       </Reveal>
-
-      {/* The same names as text, since search engines and AI answers can't read logos. */}
-      <Reveal as="p" delay={250} className="max-w-250 text-center">
-        Hotels and resorts we supply include{" "}
-        {Brands.map((brand) => brand.name).join(", ")}.
-      </Reveal>
     </section>
   );
 }

@@ -15,7 +15,7 @@ export function GET() {
 
   const branches = BRANCHES.map(
     (branch) =>
-      `- [${branch.name} branch](${SITE_URL}/locations/${branch.slug}): ${branch.addressText}. Phone ${branch.phones
+      `- ${branch.name} branch: ${branch.addressText}. Phone ${branch.phones
         .map((p) => p.display)
         .join(" / ")}. ${branch.nearbyNote}`,
   ).join("\n");

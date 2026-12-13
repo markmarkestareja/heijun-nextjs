@@ -49,10 +49,8 @@ export default function FaqPage() {
       <Reveal as="section" className="flex flex-col gap-4 items-start">
         <h2 className="text-left!">Ready to Order?</h2>
         <p className="max-w-250">
-          Send us your list of products and quantities, or visit our{" "}
-          <Link href="/locations/angeles-city" className="underline">Angeles City</Link>{" "}
-          or <Link href="/locations/boracay" className="underline">Boracay</Link>{" "}
-          branch.
+          Send us your list of products and quantities, or visit our Angeles
+          City or Boracay branch.
         </p>
         <ButtonPrimary link="/contact" label="Request a quote" />
       </Reveal>

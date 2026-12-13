@@ -1,7 +1,12 @@
 import "./hero.css";
+import { Suspense } from "react";
 import ContactForm from "./ContactForm";
+import ContactFormFromUrl from "./ContactFormFromUrl";
+import { getContactProducts } from "@/app/contact/contact-products";
 
 export default function ContactHero() {
+  const products = getContactProducts();
+
   return (
     <section className="bg-(image:--gradient)">
       <div className="flex flex-col gap-6 pt-20">
@@ -18,7 +23,10 @@ export default function ContactHero() {
           className="flex flex-col lg:flex-row gap-2 items-stretch hero-in"
           style={{ "--d": "300ms" } as React.CSSProperties}
         >
-          <ContactForm />
+          {/* The fallback keeps the form in the prerendered HTML; the URL's picks apply once it loads. */}
+          <Suspense fallback={<ContactForm products={products} />}>
+            <ContactFormFromUrl products={products} />
+          </Suspense>
 
           <div className="flex flex-1">
             <iframe

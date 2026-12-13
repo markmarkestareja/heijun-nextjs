@@ -1,12 +1,14 @@
 "use client";
 
 import Script from "next/script";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendContactMessage } from "@/app/contact/actions";
 import {
   CONTACT_BRANCHES,
   CONTACT_CATEGORIES,
   type ContactFormState,
+  type ContactPrefill,
+  type ContactProductsByCategory,
 } from "@/app/contact/contact-options";
 
 type Grecaptcha = {
@@ -24,11 +26,30 @@ declare global {
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 const initialState: ContactFormState = { status: "idle" };
 
-export default function ContactForm() {
+type ContactFormProps = {
+  products: ContactProductsByCategory;
+  /** Category label and product slug to preselect. */
+  prefill?: ContactPrefill;
+};
+
+export default function ContactForm({ products, prefill }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(
     sendContactMessage,
     initialState,
   );
+  const [category, setCategory] = useState(prefill?.category ?? "");
+  const [product, setProduct] = useState(prefill?.product ?? "");
+  const productOptions = products[category] ?? [];
+
+  // Clear the picks after a successful send, like the rest of the form.
+  const [lastState, setLastState] = useState(state);
+  if (state !== lastState) {
+    setLastState(state);
+    if (state.status === "success") {
+      setCategory("");
+      setProduct("");
+    }
+  }
   const captchaRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<number | null>(null);
 
@@ -128,7 +149,11 @@ export default function ContactForm() {
         id="category"
         name="category"
         required
-        defaultValue={fields?.category ?? ""}
+        value={category}
+        onChange={(e) => {
+          setCategory(e.target.value);
+          setProduct("");
+        }}
         className="input"
       >
         <option value="" disabled>
@@ -136,6 +161,25 @@ export default function ContactForm() {
         </option>
         {CONTACT_CATEGORIES.map(({ label }) => (
           <option key={label} value={label}>
+            {label}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="product" className="sr-only">Product</label>
+      <select
+        id="product"
+        name="product"
+        value={product}
+        onChange={(e) => setProduct(e.target.value)}
+        disabled={productOptions.length === 0}
+        className="input disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <option value="">
+          {category ? "Product (optional)" : "Product (choose a category first)"}
+        </option>
+        {productOptions.map(({ value, label }) => (
+          <option key={value} value={value}>
             {label}
           </option>
         ))}

@@ -7,6 +7,7 @@ import {
   type ContactFields,
   type ContactFormState,
 } from "@/app/contact/contact-options";
+import { getContactProducts } from "@/app/contact/contact-products";
 
 const LIMITS: Record<keyof ContactFields, number> = {
   name: 100,
@@ -15,6 +16,7 @@ const LIMITS: Record<keyof ContactFields, number> = {
   company: 200,
   number: 50,
   category: 100,
+  product: 200,
   branch: 100,
   message: 5000,
 };
@@ -32,6 +34,7 @@ function readFields(formData: FormData): ContactFields {
     company: get("company"),
     number: get("number"),
     category: get("category"),
+    product: get("product"),
     branch: get("branch"),
     message: get("message"),
   };
@@ -46,6 +49,9 @@ function validate(fields: ContactFields): string | null {
   }
   if (!CONTACT_CATEGORIES.some((c) => c.label === fields.category)) {
     return "Please choose a product category.";
+  }
+  if (fields.product && !productName(fields)) {
+    return "Please choose a product from the list.";
   }
   if (!CONTACT_BRANCHES.some((b) => b.label === fields.branch)) {
     return "Please choose the branch nearest you.";
@@ -78,6 +84,12 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
   return result.success === true;
 }
 
+/** The display name of the chosen product, or "" if none or not in the category. */
+function productName(fields: ContactFields): string {
+  const options = getContactProducts()[fields.category] ?? [];
+  return options.find((o) => o.value === fields.product)?.label ?? "";
+}
+
 /** Strips line breaks so user input can't add extra email headers. */
 function oneLine(value: string) {
   return value.replace(/[\r\n]+/g, " ");
@@ -87,6 +99,8 @@ async function sendEmail(fields: ContactFields) {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CONTACT_TO_EMAIL } =
     process.env;
 
+  const product = productName(fields);
+
   const text = [
     `Name: ${fields.name}`,
     `Email: ${fields.email}`,
@@ -94,13 +108,14 @@ async function sendEmail(fields: ContactFields) {
     `Company: ${fields.company || "-"}`,
     `Contact number: ${fields.number}`,
     `Product category: ${fields.category}`,
+    `Product: ${product || "-"}`,
     `Nearest branch: ${fields.branch}`,
     "",
     "Message:",
     fields.message || "-",
   ].join("\n");
 
-  const subject = oneLine(`Website inquiry: ${fields.category} – ${fields.name}`);
+  const subject = oneLine(`Website inquiry: ${product || fields.category} – ${fields.name}`);
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO_EMAIL) {
     if (isDev) {
