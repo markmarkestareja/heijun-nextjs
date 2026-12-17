@@ -1,11 +1,12 @@
 "use client";
 
 import Script from "next/script";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import { sendContactMessage } from "@/app/contact/actions";
 import {
   CONTACT_BRANCHES,
   CONTACT_CATEGORIES,
+  RECAPTCHA_ACTION,
   type ContactFormState,
   type ContactPrefill,
   type ContactProductsByCategory,
@@ -13,8 +14,7 @@ import {
 
 type Grecaptcha = {
   ready: (cb: () => void) => void;
-  render: (el: HTMLElement, options: { sitekey: string }) => number;
-  reset: (widgetId?: number) => void;
+  execute: (siteKey: string, options: { action: string }) => Promise<string>;
 };
 
 declare global {
@@ -26,6 +26,32 @@ declare global {
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 const initialState: ContactFormState = { status: "idle" };
 
+/**
+ * Gets a fresh reCAPTCHA v3 token. Tokens expire after two minutes and work once,
+ * so this runs on every submit. Returns "" if the script hasn't loaded; the server
+ * then rejects the message.
+ */
+function getRecaptchaToken(): Promise<string> {
+  const grecaptcha = window.grecaptcha;
+  if (!SITE_KEY || !grecaptcha) return Promise.resolve("");
+  return new Promise((resolve) => {
+    grecaptcha.ready(() => {
+      grecaptcha
+        .execute(SITE_KEY, { action: RECAPTCHA_ACTION })
+        .then(resolve, () => resolve(""));
+    });
+  });
+}
+
+/** Adds a reCAPTCHA token to the form data, then calls the server action. */
+async function submitWithRecaptcha(
+  prevState: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
+  formData.set("g-recaptcha-response", await getRecaptchaToken());
+  return sendContactMessage(prevState, formData);
+}
+
 type ContactFormProps = {
   products: ContactProductsByCategory;
   /** Category label and product slug to preselect. */
@@ -34,7 +60,7 @@ type ContactFormProps = {
 
 export default function ContactForm({ products, prefill }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(
-    sendContactMessage,
+    submitWithRecaptcha,
     initialState,
   );
   const [category, setCategory] = useState(prefill?.category ?? "");
@@ -50,31 +76,6 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       setProduct("");
     }
   }
-  const captchaRef = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<number | null>(null);
-
-  const renderCaptcha = () => {
-    const el = captchaRef.current;
-    const grecaptcha = window.grecaptcha;
-    if (!SITE_KEY || !el || !grecaptcha || widgetId.current !== null) return;
-    grecaptcha.ready(() => {
-      if (widgetId.current === null && el.childElementCount === 0) {
-        widgetId.current = grecaptcha.render(el, { sitekey: SITE_KEY });
-      }
-    });
-  };
-
-  // The script may already be loaded when coming back to this page.
-  useEffect(() => {
-    renderCaptcha();
-  }, []);
-
-  // A reCAPTCHA answer can only be used once, so clear it after each attempt.
-  useEffect(() => {
-    if (state.status !== "idle" && widgetId.current !== null) {
-      window.grecaptcha?.reset(widgetId.current);
-    }
-  }, [state]);
 
   const fields = state.status === "error" ? state.fields : undefined;
 
@@ -229,14 +230,10 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       />
 
       {SITE_KEY && (
-        <>
-          <Script
-            src="https://www.google.com/recaptcha/api.js?render=explicit"
-            strategy="afterInteractive"
-            onReady={renderCaptcha}
-          />
-          <div ref={captchaRef} />
-        </>
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
+          strategy="afterInteractive"
+        />
       )}
 
       {state.status !== "idle" && (

@@ -26,6 +26,9 @@ export const CONTACT_BRANCHES = [
   { label: "Boracay Branch" },
 ] as const;
 
+/** The reCAPTCHA v3 action name: the form asks for a token with it and the server checks it. */
+export const RECAPTCHA_ACTION = "contact";
+
 export type ContactFields = {
   name: string;
   email: string;

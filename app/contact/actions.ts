@@ -4,6 +4,7 @@ import nodemailer from "nodemailer";
 import {
   CONTACT_BRANCHES,
   CONTACT_CATEGORIES,
+  RECAPTCHA_ACTION,
   type ContactFields,
   type ContactFormState,
 } from "@/app/contact/contact-options";
@@ -59,6 +60,18 @@ function validate(fields: ContactFields): string | null {
   return null;
 }
 
+/** Scores run from 0.0 (very likely a bot) to 1.0 (very likely a person). Google suggests 0.5. */
+const MIN_SCORE = Number(process.env.RECAPTCHA_MIN_SCORE ?? 0.5);
+
+type SiteverifyResult = {
+  success?: boolean;
+  score?: number;
+  action?: string;
+  hostname?: string;
+  "error-codes"?: string[];
+};
+
+/** Checks a reCAPTCHA v3 token with Google and requires a passing score. */
 async function verifyRecaptcha(token: string): Promise<boolean> {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
 
@@ -74,14 +87,32 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
 
   if (!token) return false;
 
-  const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ secret, response: token }),
-    cache: "no-store",
-  });
-  const result = (await response.json()) as { success?: boolean };
-  return result.success === true;
+  try {
+    const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token }),
+      cache: "no-store",
+    });
+    const result = (await response.json()) as SiteverifyResult;
+
+    if (result.success !== true) {
+      console.warn("[contact] reCAPTCHA rejected the token:", result["error-codes"]);
+      return false;
+    }
+    if (result.action !== RECAPTCHA_ACTION) {
+      console.warn(`[contact] reCAPTCHA action mismatch: "${result.action}".`);
+      return false;
+    }
+    if (typeof result.score !== "number" || result.score < MIN_SCORE) {
+      console.warn(`[contact] reCAPTCHA score too low: ${result.score} (minimum ${MIN_SCORE}).`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("[contact] Could not reach reCAPTCHA:", err);
+    return false;
+  }
 }
 
 /** The display name of the chosen product, or "" if none or not in the category. */
@@ -158,7 +189,8 @@ export async function sendContactMessage(
   if (!(await verifyRecaptcha(token))) {
     return {
       status: "error",
-      message: "Please tick the “I'm not a robot” box and try again.",
+      message:
+        "We couldn't confirm you're not a robot. Please try again, or call or email us using the details below.",
       fields,
     };
   }
