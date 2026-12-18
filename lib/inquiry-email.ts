@@ -44,10 +44,6 @@ function oneLine(value: string) {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-function firstName(name: string) {
-  return oneLine(name).split(/\s+/)[0] || "customer";
-}
-
 /** A tel: link target: digits and a leading + only. */
 function telHref(number: string) {
   const trimmed = number.trim();
@@ -107,7 +103,6 @@ export function buildInquiryEmail(input: InquiryEmailInput): InquiryEmail {
     product ? "this product" : "this category"
   }. Nearest branch: <strong style="color:${INK};">${escapeHtml(branch)}</strong>.`;
 
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(`Re: ${topic}`)}`;
   const tel = `tel:${telHref(number)}`;
 
   const html = `<!doctype html>
@@ -156,7 +151,6 @@ ${sectionLabel("Message")}
 </td></tr>
 
 <tr><td class="px" style="padding:0 32px 8px;">
-<a class="btn" href="${escapeHtml(mailto)}" style="display:inline-block;background:${RED};color:#ffffff;text-decoration:none;font-family:${SANS};font-size:15px;font-weight:bold;padding:14px 24px;border-radius:4px;margin:0 10px 10px 0;">Reply to ${escapeHtml(firstName(name))}</a>
 <a class="btn" href="${escapeHtml(tel)}" style="display:inline-block;border:1px solid #af821d;color:${GOLD_DARK};text-decoration:none;font-family:${SANS};font-size:15px;font-weight:bold;padding:13px 24px;border-radius:4px;margin:0 0 10px 0;">Call ${escapeHtml(number)}</a>
 </td></tr>
 
