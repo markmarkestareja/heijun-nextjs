@@ -1,6 +1,31 @@
 import type { NextConfig } from "next";
 
+// Points agents at llms.txt and at the page's Markdown version (see proxy.ts).
+const agentLinks = (markdownPath: string) => [
+  {
+    key: "Link",
+    value: `</llms.txt>; rel="describedby"; type="text/plain", <${markdownPath}>; rel="alternate"; type="text/markdown"`,
+  },
+];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      { source: "/", headers: agentLinks("/index.md") },
+      { source: "/:page(about|contact|terms)", headers: agentLinks("/:page.md") },
+      { source: "/product/:category", headers: agentLinks("/product/:category.md") },
+      {
+        source: "/product/:category/:slug",
+        headers: agentLinks("/product/:category/:slug.md"),
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      // MCP Server Card at the well-known address agents check first.
+      { source: "/.well-known/mcp/server-card.json", destination: "/mcp/server-card" },
+    ];
+  },
   // Keep URLs from the old PHP site (heijunhotelsup.com) working after the switch.
   async redirects() {
     return [

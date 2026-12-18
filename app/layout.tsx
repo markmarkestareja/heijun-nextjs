@@ -10,6 +10,7 @@ import { productCategoryInfo } from "@/data/Products";
 import Footer from "@/components/Footer";
 import Copyright from "@/components/Copyright";
 import SmoothScroll from "@/components/SmoothScroll";
+import WebMcpTools from "@/components/WebMcpTools";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema } from "@/lib/schema";
 import {
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <JsonLd data={organizationSchema()} />
         <SmoothScroll />
+        <WebMcpTools />
         <Navbar
           categories={Object.entries(productCategoryInfo).map(([slug, info]) => ({
             title: info.title,

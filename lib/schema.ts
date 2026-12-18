@@ -13,6 +13,19 @@ const LOGO_URL = `${SITE_URL}/images/logo/heijun-emblem.webp`;
 const absolute = (urlPath: string) =>
   urlPath.startsWith("http") ? urlPath : `${SITE_URL}${urlPath}`;
 
+// The Angeles City branch is listed first on the site, so it stands in as the
+// company's main address and phone number.
+const MAIN_BRANCH = BRANCHES[0];
+
+const postalAddress = (branch: Branch) => ({
+  "@type": "PostalAddress",
+  streetAddress: branch.streetAddress,
+  addressLocality: branch.addressLocality,
+  addressRegion: branch.addressRegion,
+  ...(branch.postalCode && { postalCode: branch.postalCode }),
+  addressCountry: "PH",
+});
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -24,8 +37,57 @@ export function organizationSchema() {
     logo: LOGO_URL,
     description: SITE_DESCRIPTION,
     sameAs: Object.values(SOCIAL_LINKS),
+    telephone: MAIN_BRANCH.phones[0]?.tel,
+    email: MAIN_BRANCH.emails[0],
+    address: postalAddress(MAIN_BRANCH),
+    contactPoint: BRANCHES.flatMap((branch) =>
+      branch.phones.map((phone) => ({
+        "@type": "ContactPoint",
+        contactType: "sales",
+        name: `${branch.name} branch (${phone.label.toLowerCase()})`,
+        telephone: phone.tel,
+        email: branch.emails[0],
+        areaServed: "PH",
+        availableLanguage: ["English", "Filipino"],
+      })),
+    ),
     areaServed: { "@type": "Country", name: "Philippines" },
     location: BRANCHES.map((branch) => ({ "@id": branchId(branch) })),
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en-PH",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** The product categories as a list, for the homepage. */
+export function productCategoriesSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Hotel supply product categories",
+    itemListElement: Object.entries(productCategoryInfo).map(
+      ([slug, info], index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CollectionPage",
+          "@id": `${SITE_URL}/product/${slug}`,
+          url: `${SITE_URL}/product/${slug}`,
+          name: info.title,
+          description: info.description,
+        },
+      }),
+    ),
   };
 }
 
@@ -41,14 +103,7 @@ export function localBusinessSchema(branch: Branch) {
     image: LOGO_URL,
     logo: LOGO_URL,
     parentOrganization: { "@id": ORG_ID },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: branch.streetAddress,
-      addressLocality: branch.addressLocality,
-      addressRegion: branch.addressRegion,
-      ...(branch.postalCode && { postalCode: branch.postalCode }),
-      addressCountry: "PH",
-    },
+    address: postalAddress(branch),
     telephone: branch.phones[0]?.tel,
     email: branch.emails[0],
     ...(branch.geo && {

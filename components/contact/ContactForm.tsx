@@ -80,11 +80,19 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
   const fields = state.status === "error" ? state.fields : undefined;
 
   return (
-    <form action={formAction} className="flex flex-col gap-2 flex-1">
+    <form
+      action={formAction}
+      className="flex flex-col gap-2 flex-1"
+      // Declarative WebMCP: lets an in-browser agent fill in this form for the
+      // visitor, who still checks the reCAPTCHA and presses Send.
+      toolname="request_quote"
+      tooldescription="Request a quote or send an inquiry to Heijun Hotel Supply. Fill in the buyer's name, email, address, phone number, product category and branch; company, product and message are optional."
+    >
       <label htmlFor="name" className="sr-only">Full name</label>
       <input
         id="name"
         name="name"
+        toolparamdescription="Full name of the person asking"
         type="text"
         autoComplete="name"
         placeholder="Full Name"
@@ -98,6 +106,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <input
         id="email"
         name="email"
+        toolparamdescription="Email address for the reply"
         type="email"
         autoComplete="email"
         placeholder="Email"
@@ -111,6 +120,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <input
         id="address"
         name="address"
+        toolparamdescription="Business or delivery address"
         type="text"
         autoComplete="street-address"
         placeholder="Address"
@@ -124,6 +134,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <input
         id="company"
         name="company"
+        toolparamdescription="Company, hotel or resort name (optional)"
         type="text"
         autoComplete="organization"
         placeholder="Company Name"
@@ -136,6 +147,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <input
         id="number"
         name="number"
+        toolparamdescription="Contact phone number"
         type="tel"
         autoComplete="tel"
         placeholder="Contact Number"
@@ -149,6 +161,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <select
         id="category"
         name="category"
+        toolparamdescription="Product category, by its label as shown in the list"
         required
         value={category}
         onChange={(e) => {
@@ -171,6 +184,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <select
         id="product"
         name="product"
+        toolparamdescription="Product slug within the chosen category (optional)"
         value={product}
         onChange={(e) => setProduct(e.target.value)}
         disabled={productOptions.length === 0}
@@ -190,6 +204,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <select
         id="branch"
         name="branch"
+        toolparamdescription="Branch nearest the buyer: Angeles City Branch or Boracay Branch"
         required
         defaultValue={fields?.branch ?? ""}
         className="input"
@@ -208,6 +223,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       <textarea
         id="message"
         name="message"
+        toolparamdescription="Details of the request: products, quantities, customization, delivery date (optional)"
         placeholder="Message"
         maxLength={5000}
         defaultValue={fields?.message}

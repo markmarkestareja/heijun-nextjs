@@ -8,7 +8,11 @@ import Gallery from "@/components/home/Gallery";
 import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/JsonLd";
 import { BRANCHES } from "@/lib/business";
-import { localBusinessSchema } from "@/lib/schema";
+import {
+  localBusinessSchema,
+  productCategoriesSchema,
+  websiteSchema,
+} from "@/lib/schema";
 import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +24,13 @@ export const metadata: Metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <JsonLd data={BRANCHES.map(localBusinessSchema)} />
+      <JsonLd
+        data={[
+          websiteSchema(),
+          ...BRANCHES.map(localBusinessSchema),
+          productCategoriesSchema(),
+        ]}
+      />
       <Hero />
       <BrandLogos />
       <Offer />
