@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { sendContactMessage } from "@/app/contact/actions";
 import {
   CONTACT_BRANCHES,
@@ -52,6 +52,18 @@ async function submitWithRecaptcha(
   return sendContactMessage(prevState, formData);
 }
 
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      className="size-4 shrink-0 text-gray-500 transition-transform group-open:rotate-180"
+    >
+      <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 type ContactFormProps = {
   products: ContactProductsByCategory;
   /** Category label and product slug to preselect. */
@@ -68,6 +80,34 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
     prefill?.product ? [prefill.product] : [],
   );
   const productOptions = products[category] ?? [];
+
+  // Close the product dropdown on a click outside it or on Escape.
+  const productMenu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = productMenu.current;
+      if (!menu?.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== "Escape") return;
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      } else if (!menu.contains(e.target as Node)) {
+        menu.open = false;
+      }
+    };
+    // A click in the map iframe never reaches this document; the window loses focus instead.
+    const closeOnBlur = () => {
+      if (productMenu.current) productMenu.current.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    window.addEventListener("blur", closeOnBlur);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+      window.removeEventListener("blur", closeOnBlur);
+    };
+  }, []);
 
   const toggleProduct = (slug: string, checked: boolean) =>
     setPicked((prev) =>
@@ -187,12 +227,33 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
         ))}
       </select>
 
-      {productOptions.length > 0 && (
-        <fieldset className="rounded-lg border border-gray-300 bg-white px-4 py-3">
-          <legend className="px-1 text-sm text-gray-500">
-            Products (optional, tick all that apply)
-          </legend>
-          <div className="grid max-h-60 gap-x-4 gap-y-2 overflow-y-auto sm:grid-cols-2">
+      {productOptions.length === 0 ? (
+        <div
+          aria-disabled="true"
+          className="input flex cursor-not-allowed items-center justify-between opacity-60"
+        >
+          <span className="text-gray-400">
+            {category ? "No products to choose for this category" : "Product (choose a category first)"}
+          </span>
+          <Chevron />
+        </div>
+      ) : (
+        <details ref={productMenu} className="group relative">
+          <summary className="input flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+            <span className={picked.length ? "" : "text-gray-400"}>
+              {picked.length === 0
+                ? "Product (optional, tick all that apply)"
+                : picked.length === 1
+                  ? productOptions.find((o) => o.value === picked[0])?.label
+                  : `${picked.length} products selected`}
+            </span>
+            <Chevron />
+          </summary>
+          <div
+            role="group"
+            aria-label="Products"
+            className="absolute inset-x-0 top-full z-20 mt-1 flex max-h-64 flex-col gap-2 overflow-y-auto rounded-lg border border-gray-300 bg-white px-4 py-3 shadow-lg"
+          >
             {productOptions.map(({ value, label }) => (
               <label
                 key={value}
@@ -211,7 +272,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
               </label>
             ))}
           </div>
-        </fieldset>
+        </details>
       )}
 
       <label htmlFor="branch" className="sr-only">Branch nearest you</label>
