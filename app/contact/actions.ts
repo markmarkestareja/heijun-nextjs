@@ -9,6 +9,7 @@ import {
   type ContactFormState,
 } from "@/app/contact/contact-options";
 import { getContactProducts } from "@/app/contact/contact-products";
+import { buildInquiryEmail } from "@/lib/inquiry-email";
 
 const LIMITS: Record<keyof ContactFields, number> = {
   name: 100,
@@ -130,23 +131,10 @@ async function sendEmail(fields: ContactFields) {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CONTACT_TO_EMAIL } =
     process.env;
 
-  const product = productName(fields);
-
-  const text = [
-    `Name: ${fields.name}`,
-    `Email: ${fields.email}`,
-    `Address: ${fields.address}`,
-    `Company: ${fields.company || "-"}`,
-    `Contact number: ${fields.number}`,
-    `Product category: ${fields.category}`,
-    `Product: ${product || "-"}`,
-    `Nearest branch: ${fields.branch}`,
-    "",
-    "Message:",
-    fields.message || "-",
-  ].join("\n");
-
-  const subject = oneLine(`Website inquiry: ${product || fields.category} – ${fields.name}`);
+  const { subject, html, text } = buildInquiryEmail({
+    ...fields,
+    product: productName(fields),
+  });
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO_EMAIL) {
     if (isDev) {
@@ -171,6 +159,7 @@ async function sendEmail(fields: ContactFields) {
     replyTo: { name: oneLine(fields.name), address: oneLine(fields.email) },
     subject,
     text,
+    html,
   });
 }
 
