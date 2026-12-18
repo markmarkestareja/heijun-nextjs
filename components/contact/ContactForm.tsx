@@ -64,8 +64,15 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
     initialState,
   );
   const [category, setCategory] = useState(prefill?.category ?? "");
-  const [product, setProduct] = useState(prefill?.product ?? "");
+  const [picked, setPicked] = useState<string[]>(
+    prefill?.product ? [prefill.product] : [],
+  );
   const productOptions = products[category] ?? [];
+
+  const toggleProduct = (slug: string, checked: boolean) =>
+    setPicked((prev) =>
+      checked ? [...prev, slug] : prev.filter((p) => p !== slug),
+    );
 
   // Clear the picks after a successful send, like the rest of the form.
   const [lastState, setLastState] = useState(state);
@@ -73,7 +80,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
     setLastState(state);
     if (state.status === "success") {
       setCategory("");
-      setProduct("");
+      setPicked([]);
     }
   }
 
@@ -166,7 +173,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
         value={category}
         onChange={(e) => {
           setCategory(e.target.value);
-          setProduct("");
+          setPicked([]);
         }}
         className="input"
       >
@@ -180,25 +187,32 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
         ))}
       </select>
 
-      <label htmlFor="product" className="sr-only">Product</label>
-      <select
-        id="product"
-        name="product"
-        toolparamdescription="Product slug within the chosen category (optional)"
-        value={product}
-        onChange={(e) => setProduct(e.target.value)}
-        disabled={productOptions.length === 0}
-        className="input disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        <option value="">
-          {category ? "Product (optional)" : "Product (choose a category first)"}
-        </option>
-        {productOptions.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
+      {productOptions.length > 0 && (
+        <fieldset className="rounded-lg border border-gray-300 bg-white px-4 py-3">
+          <legend className="px-1 text-sm text-gray-500">
+            Products (optional, tick all that apply)
+          </legend>
+          <div className="grid max-h-60 gap-x-4 gap-y-2 overflow-y-auto sm:grid-cols-2">
+            {productOptions.map(({ value, label }) => (
+              <label
+                key={value}
+                className="flex cursor-pointer items-start gap-2 text-gray-900"
+              >
+                <input
+                  type="checkbox"
+                  name="product"
+                  value={value}
+                  toolparamdescription="Product slug within the chosen category (optional; tick several if needed)"
+                  checked={picked.includes(value)}
+                  onChange={(e) => toggleProduct(value, e.target.checked)}
+                  className="mt-1 size-4 shrink-0 accent-[#af821d]"
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <label htmlFor="branch" className="sr-only">Branch nearest you</label>
       <select

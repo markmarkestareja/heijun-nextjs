@@ -36,7 +36,8 @@ export type ContactFields = {
   company: string;
   number: string;
   category: string;
-  product: string;
+  /** Slugs of the ticked products. */
+  products: string[];
   branch: string;
   message: string;
 };

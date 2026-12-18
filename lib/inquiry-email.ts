@@ -9,8 +9,8 @@ export type InquiryEmailInput = {
   company: string;
   number: string;
   category: string;
-  /** The product's display name, or "" when the customer didn't pick one. */
-  product: string;
+  /** Display names of the products the customer ticked; empty when they picked none. */
+  products: string[];
   branch: string;
   message: string;
   sentAt?: Date;
@@ -89,18 +89,24 @@ export function buildInquiryEmail(input: InquiryEmailInput): InquiryEmail {
   const email = oneLine(input.email);
   const number = oneLine(input.number);
   const company = oneLine(input.company);
-  const product = oneLine(input.product);
+  const products = input.products.map(oneLine).filter(Boolean);
+  const productList = products.join(", ");
   const category = oneLine(input.category);
   const branch = oneLine(input.branch);
   const address = oneLine(input.address);
   const message = input.message.trim();
   const sentAt = formatSentAt(input.sentAt ?? new Date());
-  const topic = product || category;
+  const topic =
+    products.length === 1
+      ? products[0]
+      : products.length > 1
+        ? `${products.length} ${category} products`
+        : category;
 
   const subject = oneLine(`New inquiry: ${topic} from ${name}`);
 
   const intro = `${escapeHtml(name)}${company ? ` of ${escapeHtml(company)}` : ""} asked about ${
-    product ? "this product" : "this category"
+    products.length === 1 ? "this product" : products.length > 1 ? "these products" : "this category"
   }. Nearest branch: <strong style="color:${INK};">${escapeHtml(branch)}</strong>.`;
 
   const tel = `tel:${telHref(number)}`;
@@ -169,7 +175,7 @@ ${detailsTable([
 ${sectionLabel("Inquiry")}
 ${detailsTable([
   ["Category", escapeHtml(category)],
-  ["Product", product ? escapeHtml(product) : "-"],
+  [products.length > 1 ? "Products" : "Product", productList ? escapeHtml(productList) : "-"],
   ["Nearest branch", escapeHtml(branch)],
 ])}
 </td></tr>
@@ -199,7 +205,7 @@ Sent from the website contact form on ${escapeHtml(sentAt)}. Replying to this em
     "",
     "Inquiry",
     `Category: ${category}`,
-    `Product: ${product || "-"}`,
+    `${products.length > 1 ? "Products" : "Product"}: ${productList || "-"}`,
     `Nearest branch: ${branch}`,
     "",
     `Sent from the website contact form on ${sentAt}. Replying to this email goes straight to the customer.`,

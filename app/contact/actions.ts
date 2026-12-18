@@ -11,23 +11,33 @@ import {
 import { getContactProducts } from "@/app/contact/contact-products";
 import { buildInquiryEmail } from "@/lib/inquiry-email";
 
-const LIMITS: Record<keyof ContactFields, number> = {
+const LIMITS: Record<Exclude<keyof ContactFields, "products">, number> = {
   name: 100,
   email: 200,
   address: 300,
   company: 200,
   number: 50,
   category: 100,
-  product: 200,
   branch: 100,
   message: 5000,
 };
 
+/** More than any category has, so a real visitor never hits it. */
+const MAX_PRODUCTS = 100;
+
 const isDev = process.env.NODE_ENV === "development";
 
 function readFields(formData: FormData): ContactFields {
-  const get = (key: keyof ContactFields) =>
+  const get = (key: keyof typeof LIMITS) =>
     String(formData.get(key) ?? "").trim().slice(0, LIMITS[key]);
+  const products = [
+    ...new Set(
+      formData
+        .getAll("product")
+        .map((v) => String(v).trim().slice(0, 200))
+        .filter(Boolean),
+    ),
+  ].slice(0, MAX_PRODUCTS);
 
   return {
     name: get("name"),
@@ -36,7 +46,7 @@ function readFields(formData: FormData): ContactFields {
     company: get("company"),
     number: get("number"),
     category: get("category"),
-    product: get("product"),
+    products,
     branch: get("branch"),
     message: get("message"),
   };
@@ -52,8 +62,8 @@ function validate(fields: ContactFields): string | null {
   if (!CONTACT_CATEGORIES.some((c) => c.label === fields.category)) {
     return "Please choose a product category.";
   }
-  if (fields.product && !productName(fields)) {
-    return "Please choose a product from the list.";
+  if (productNames(fields).length !== fields.products.length) {
+    return "Please choose products from the list.";
   }
   if (!CONTACT_BRANCHES.some((b) => b.label === fields.branch)) {
     return "Please choose the branch nearest you.";
@@ -116,10 +126,13 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
   }
 }
 
-/** The display name of the chosen product, or "" if none or not in the category. */
-function productName(fields: ContactFields): string {
+/** Display names of the ticked products that belong to the chosen category. */
+function productNames(fields: ContactFields): string[] {
   const options = getContactProducts()[fields.category] ?? [];
-  return options.find((o) => o.value === fields.product)?.label ?? "";
+  return fields.products.flatMap((slug) => {
+    const label = options.find((o) => o.value === slug)?.label;
+    return label ? [label] : [];
+  });
 }
 
 /** Strips line breaks so user input can't add extra email headers. */
@@ -133,7 +146,7 @@ async function sendEmail(fields: ContactFields) {
 
   const { subject, html, text } = buildInquiryEmail({
     ...fields,
-    product: productName(fields),
+    products: productNames(fields),
   });
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO_EMAIL) {
