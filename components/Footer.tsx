@@ -153,7 +153,7 @@ export default function Footer() {
 
             <li className="w-full min-w-0 wrap-break-words">
               <span className="font-semibold">Landline: </span>
-              <Link href="tel:+6362889822">+(636) 288 9822</Link>
+              <Link href="tel:+63362889822">(036) 288 9822</Link>
             </li>
 
             <li className="w-full min-w-0 wrap-break-words">

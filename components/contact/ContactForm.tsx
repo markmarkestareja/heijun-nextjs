@@ -84,7 +84,7 @@ export default function ContactForm({ products, prefill }: ContactFormProps) {
       action={formAction}
       className="flex flex-col gap-2 flex-1"
       // Declarative WebMCP: lets an in-browser agent fill in this form for the
-      // visitor, who still checks the reCAPTCHA and presses Send.
+      // visitor, who still presses Send.
       toolname="request_quote"
       tooldescription="Request a quote or send an inquiry to Heijun Hotel Supply. Fill in the buyer's name, email, address, phone number, product category and branch; company, product and message are optional."
     >
