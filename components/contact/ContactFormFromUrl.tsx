@@ -9,7 +9,7 @@ import {
 
 /**
  * Preselects the category and product from the URL, e.g. the
- * "Inquire about this product" button links to
+ * "Request a Quote" button links to
  * /contact?category=hotel-amenities&product=nature-bath-soap.
  */
 export default function ContactFormFromUrl({

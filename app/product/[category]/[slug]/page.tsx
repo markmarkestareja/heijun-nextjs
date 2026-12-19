@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: Props) {
 
             <ButtonPrimary
               link={`/contact?${new URLSearchParams({ category, product: product.productLink })}`}
-              label="Inquire about this product"
+              label="Request a Quote"
             />
           </div>
         </div>

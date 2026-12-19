@@ -207,7 +207,7 @@ ${details}${sizes}
 
 ${PRICING_NOTE}
 
-[Inquire about this product](${quoteUrl(category, product)})
+[Request a Quote](${quoteUrl(category, product)})
 `;
 }
 
