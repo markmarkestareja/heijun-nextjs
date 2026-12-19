@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
       { source: "/index", destination: "/", permanent: true },
       { source: "/about.php", destination: "/about", permanent: true },
       { source: "/contact.php", destination: "/contact", permanent: true },
+      // The old site's other public files (from the public_html backup).
+      // It had no product pages: products were the PDFs in /assets/pdf, which still exist.
+      { source: "/default.php", destination: "/", permanent: true },
+      { source: "/sendEmail.php", destination: "/contact", permanent: true },
+      // Old logo and favicon, used as the share image in other sites' link previews.
+      ...["/assets/img/logo/emblem.png", "/assets/logo/emblem.png"].map((source) => ({
+        source,
+        destination: "/images/logo/heijun-emblem.webp",
+        permanent: true,
+      })),
       // The branch pages were removed; send their old URLs to the contact page.
       { source: "/locations/:path*", destination: "/contact", permanent: true },
       // Dispensers now live only under Housekeeping.
