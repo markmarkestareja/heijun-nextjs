@@ -5,6 +5,7 @@ import Offer from "@/components/home/Offer";
 import ProductCategories from "@/components/home/ProductCategories";
 import About from "@/components/home/About";
 import Gallery from "@/components/home/Gallery";
+import Branches from "@/components/home/Branches";
 import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/JsonLd";
 import { BRANCHES } from "@/lib/business";
@@ -13,11 +14,11 @@ import {
   productCategoriesSchema,
   websiteSchema,
 } from "@/lib/schema";
-import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_TITLE,
-  description: SITE_DESCRIPTION,
+  description: HOME_DESCRIPTION,
   path: "/",
 });
 
@@ -37,6 +38,7 @@ export default function Home() {
       <ProductCategories />
       <About />
       <Gallery />
+      <Branches />
       <CTA />
     </>
   );

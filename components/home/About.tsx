@@ -20,14 +20,12 @@ export default function About() {
       "
     >
       <Reveal className="relative lg:flex-1 text-center flex flex-col gap-2 items-center">
-        <h2>About Us</h2>
+        <h2>About Heijun Hotel Supply</h2>
         <p>
           HEIJUN is a wholesaling company that provides high quality and
-          affordable products in the hospitality industry. We supply superior
-          quality hotel lines, towels, pillows, and other amenities. The company
-          also offers items, ranging from safety deposit boxes, leather
-          products, restaurant equipment for guests, housekeeping supplies and
-          lobby products.
+          affordable products for the hospitality industry, from hotel linens,
+          towels, pillows and amenities to safety deposit boxes, leather
+          products and restaurant equipment.
         </p>
         <AboutFactsText className="mt-4" />
         <ButtonPrimary

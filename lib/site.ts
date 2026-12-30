@@ -4,10 +4,13 @@ export const SITE_URL = "https://heijunhotelsup.com";
 export const SITE_NAME = "Heijun Hotel Supply & General Merchandise";
 /** Short brand name used at the end of page titles, e.g. "Bath Towel | Heijun Hotel Supply". */
 export const SITE_SHORT_NAME = "Heijun Hotel Supply";
-/** Homepage title, kept under about 60 characters so Google shows it whole. */
-export const HOME_TITLE = "Heijun Hotel Supply | Hotel Supplies in the Philippines";
+/** Homepage title, kept to about 60 characters so Google shows it whole. */
+export const HOME_TITLE = "Hotel & Restaurant Supplies Philippines | Heijun Hotel Supply";
 export const SITE_DESCRIPTION =
   "Heijun Hotel Supply & General Merchandise provides premium, affordable hotel linens, towels, pillows, and amenities to hotels and resorts in the Philippines.";
+/** Homepage description for search results. */
+export const HOME_DESCRIPTION =
+  "Wholesale hotel and restaurant supplies in the Philippines: linens, towels, amenities, tableware and housekeeping equipment. Request a quote from Heijun.";
 export const SITE_SHORT_DESCRIPTION =
   "Premium and affordable hotel linens, towels, pillows, and amenities for the hospitality industry in the Philippines.";
 export const GA_MEASUREMENT_ID = "G-PPM5SLZK0C";

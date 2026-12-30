@@ -11,7 +11,7 @@ export default function ProductCategories() {
         gap-9"
     >
       <Reveal className="flex flex-col gap-2 text-center">
-        <h2>Our Products</h2>
+        <h2>Shop Hotel Supplies by Category</h2>
         <p>
           Discover a complete range of premium hotel supplies designed to
           elevate every guest experience. From luxurious pillows and linens to
