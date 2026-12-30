@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
   // Keep URLs from the old PHP site (heijunhotelsup.com) working after the switch.
   async redirects() {
     return [
+      // One address for the site: send every www page to the same page on non-www.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.heijunhotelsup.com" }],
+        destination: "https://heijunhotelsup.com/:path*",
+        permanent: true,
+      },
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/index", destination: "/", permanent: true },
       { source: "/about.php", destination: "/about", permanent: true },
