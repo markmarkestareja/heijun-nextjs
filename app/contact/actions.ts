@@ -141,8 +141,15 @@ function oneLine(value: string) {
 }
 
 async function sendEmail(fields: ContactFields) {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CONTACT_TO_EMAIL } =
-    process.env;
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_USER,
+    SMTP_PASS,
+    SMTP_FROM,
+    CONTACT_TO_EMAIL,
+    CONTACT_BCC_EMAIL,
+  } = process.env;
 
   const { subject, html, text } = buildInquiryEmail({
     ...fields,
@@ -169,6 +176,7 @@ async function sendEmail(fields: ContactFields) {
   await transporter.sendMail({
     from: { name: "Heijun Website", address: SMTP_FROM || SMTP_USER },
     to: CONTACT_TO_EMAIL,
+    bcc: CONTACT_BCC_EMAIL || undefined,
     replyTo: { name: oneLine(fields.name), address: oneLine(fields.email) },
     subject,
     text,
