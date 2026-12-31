@@ -9,10 +9,10 @@ type ProductCardProps = {
   productCategory: ProductCategory;
 };
 
-// The image box is 72% of a card. Cards fill 2 / 3 / 4 / 5 grid columns
+// The image box is 72% of a card. Cards fill 2 / 3 grid columns
 // (see app/product/[category]/page.tsx), so this is roughly the image's width.
 const IMAGE_SIZES =
-  "(min-width: 1280px) 11vw, (min-width: 1024px) 13vw, (min-width: 768px) 15vw, 30vw";
+  "(min-width: 768px) 20vw, 30vw";
 
 export default function ProductCard({ productCategory }: ProductCardProps) {
   // Listed A to Z by the name shown on the card, so new products land in order.
@@ -71,12 +71,12 @@ export default function ProductCard({ productCategory }: ProductCardProps) {
 
         // The first rows are on screen at load (and hold the LCP image), so they
         // show straight away; later cards fade up as they scroll into view.
-        return index < 10 ? (
+        return index < 9 ? (
           <div key={product.productLink} className="h-full">
             {card}
           </div>
         ) : (
-          <Reveal key={product.productLink} delay={(index % 5) * 80} className="h-full">
+          <Reveal key={product.productLink} delay={(index % 3) * 80} className="h-full">
             {card}
           </Reveal>
         );
