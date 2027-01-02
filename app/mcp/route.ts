@@ -1,4 +1,3 @@
-import * as Sentry from "@sentry/nextjs";
 import { AGENT_TOOLS, findAgentTool, PRICING_NOTE } from "@/lib/agent-content";
 import { MCP_SERVER_INSTRUCTIONS, MCP_SERVER_INFO } from "@/lib/mcp";
 
@@ -121,8 +120,7 @@ function handle(message: JsonRpcMessage, headerVersion: string | null) {
           : {};
       try {
         return ok(id, { content: [{ type: "text", text: tool.run(args) }], isError: false }, version);
-      } catch (err) {
-        Sentry.captureException(err, { tags: { feature: "mcp-tool" } });
+      } catch {
         return ok(
           id,
           { content: [{ type: "text", text: "The tool failed. Please try again." }], isError: true },

@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs/config";
 
 // Points agents at llms.txt and at the page's Markdown version (see proxy.ts).
 const agentLinks = (markdownPath: string) => [
@@ -63,13 +62,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  org: "self-employed-y7o",
-  project: "heijun-nextjs",
-  // Set at build time in production so Sentry can show readable stack traces.
-  // Without it the build still works and skips the source map upload.
-  authToken: process.env.SENTRY_AUTH_TOKEN,
-  widenClientFileUpload: true,
-  silent: !process.env.CI,
-  bundleSizeOptimizations: { excludeDebugStatements: true },
-});
+export default nextConfig;
