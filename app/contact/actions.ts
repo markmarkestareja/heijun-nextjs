@@ -1,5 +1,7 @@
 "use server";
 
+import * as Sentry from "@sentry/nextjs";
+import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import {
   CONTACT_BRANCHES,
@@ -122,6 +124,7 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
     return true;
   } catch (err) {
     console.error("[contact] Could not reach reCAPTCHA:", err);
+    Sentry.captureException(err, { tags: { feature: "contact-recaptcha" } });
     return false;
   }
 }
@@ -188,6 +191,15 @@ export async function sendContactMessage(
   _prevState: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
+  // The form data and the response are left out on purpose: both hold personal details.
+  return Sentry.withServerActionInstrumentation(
+    "sendContactMessage",
+    { headers: await headers() },
+    () => handleContactMessage(formData),
+  );
+}
+
+async function handleContactMessage(formData: FormData): Promise<ContactFormState> {
   const fields = readFields(formData);
 
   const error = validate(fields);
@@ -209,6 +221,7 @@ export async function sendContactMessage(
     await sendEmail(fields);
   } catch (err) {
     console.error("[contact] Failed to send email:", err);
+    Sentry.captureException(err, { tags: { feature: "contact-email" } });
     return {
       status: "error",
       message:
